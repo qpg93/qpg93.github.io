@@ -1,37 +1,65 @@
-/* Accessible, local SVG charts. Text/table fallback works without JavaScript. */
-.prose .data-chart{margin:28px 0 38px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface);min-width:0}
-.data-chart figcaption h3{font-size:20px;margin:10px 0 8px;line-height:1.5}
-.data-chart figcaption p,.data-chart .chart-note{font-size:12px;line-height:1.85;color:var(--muted);margin:8px 0 12px}
-.chart-scroll{overflow-x:auto;overscroll-behavior-x:contain}
-.chart-svg{display:block;width:100%;min-width:480px;height:auto;overflow:visible}
-.chart-tick,.chart-axis-label{fill:var(--muted);font-family:var(--mono);font-size:11px}
-.chart-axis-label{font-size:10px}
-.chart-gridline{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
-.chart-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.chart-dot{fill:var(--surface);stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
-.chart-dot.is-active{fill:var(--accent);stroke-width:4}
-.chart-cursor{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;pointer-events:none;vector-effect:non-scaling-stroke}
-.chart-range{stroke:var(--coral);stroke-width:3;vector-effect:non-scaling-stroke}
-.data-chart-estimated{border-style:dashed}
-.data-chart-estimated .eyebrow{color:var(--coral)}
-.data-chart-estimated .chart-line{stroke:var(--coral);stroke-dasharray:6 5}
-.data-chart-estimated .chart-dot{stroke:var(--coral)}
-.data-chart-estimated .chart-dot.is-active{fill:var(--coral)}
-.chart-buttons{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}
-.chart-buttons button{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:11px;min-height:34px}
-.chart-buttons button:hover,.chart-buttons button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
-.chart-readout{display:block;font-family:var(--mono);font-size:12px;min-height:3.5em;color:var(--text);overflow-wrap:anywhere}
-.chart-tooltip{position:fixed;z-index:30;max-width:min(320px,calc(100vw - 16px));padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--glass-shadow);font-family:var(--mono);font-size:12px;pointer-events:none;overflow-wrap:anywhere}
-.chart-data{margin-top:12px;font-size:12px}
-.chart-data summary{cursor:pointer;color:var(--accent)}
-.prose .chart-data table{width:100%;font-size:12px}
-.chart-data caption{text-align:left;color:var(--muted);padding:12px 0}
-.prose .data-chart .chart-note{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
-.prose .pregnancy-diagram{margin:28px 0;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
-.pregnancy-diagram figcaption h3{font-size:20px;margin:10px 0 12px}
-.prose .explainer-image{display:block;width:100%;height:auto;margin:20px auto;background:#fff;border-radius:12px}
-.explainer-image-nt{max-width:360px}
-.explainer-image-position{max-width:560px}
-.prose .diagram-source{font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:0}
-@media(max-width:620px){.prose .data-chart,.prose .pregnancy-diagram{padding:16px;margin-left:-6px;margin-right:-6px;border-radius:16px}.data-chart figcaption h3{font-size:18px}}
-@media(forced-colors:active){.chart-line,.chart-dot,.chart-range,.chart-cursor{stroke:CanvasText}.chart-dot.is-active{fill:CanvasText}.chart-tick,.chart-axis-label{fill:CanvasText}.chart-gridline{stroke:GrayText}}
+/* Keep the scale proportional to elapsed time, and the type at reading size. */
+.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;align-items:start;margin:28px 0}
+.prose .data-chart,.prose .pregnancy-diagram{
+  --ink:var(--accent);min-width:0;margin:28px 0;padding:clamp(16px,3vw,24px);
+  border:1px solid var(--line);border-radius:18px;background:var(--surface);
+  font-variant-numeric:tabular-nums;
+}
+.prose .chart-grid .data-chart{margin:0;padding:18px}
+.prose [data-chart-key=cervix],.prose [data-chart-key=ogtt],.prose [data-chart-key=hcg]{--ink:var(--violet)}
+.prose .data-chart-estimated{--ink:var(--coral)}
+.data-chart figcaption{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 10px;line-height:1.5}
+.chart-kicker{grid-column:1/-1;color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.09em}
+.data-chart figcaption strong{font-size:18px;font-weight:600;text-wrap:pretty}
+.chart-unit,.chart-axis,.chart-tick,.chart-buttons span{font-size:12px;color:var(--muted)}
+.chart-plot{position:relative;height:clamp(146px,26vw,204px);margin:24px 20px 60px 40px}
+[data-chart-key=hcg] .chart-plot{margin-left:58px}
+.chart-grid .chart-plot{height:132px}
+.chart-paths,.chart-svg{display:block;overflow:visible;color:var(--ink)}
+.chart-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.chart-svg{position:relative;touch-action:pan-y pinch-zoom}
+.chart-tick{fill:var(--muted)}
+.chart-gridline{stroke:var(--line);stroke-dasharray:3 4}
+.chart-area{fill:currentColor;fill-opacity:.065}
+.chart-line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.chart-dot{fill:var(--surface);stroke:currentColor;stroke-width:2.25}
+.chart-halo,.chart-guide{visibility:hidden}
+.chart-halo{fill:currentColor;opacity:.15}
+.chart-guide{stroke:currentColor;stroke-dasharray:3 4;opacity:.65}
+.chart-point.is-active .chart-halo,.chart-point.is-active .chart-guide{visibility:visible}
+.chart-point.is-active .chart-dot{fill:currentColor}
+.data-chart-estimated .chart-line{stroke-dasharray:6 6}
+.chart-range line{stroke:currentColor;stroke-width:2}
+.chart-range rect{fill:currentColor}
+.chart-axis{display:flex;justify-content:space-between;gap:8px;text-align:center;line-height:1.4;margin:12px -16px 0}
+.chart-axis span:first-child,.chart-axis span:last-child{white-space:nowrap}
+.chart-buttons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
+.chart-buttons button{border:0;border-radius:10px;padding:7px 0;line-height:1.5;min-height:48px;background:transparent;color:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.chart-buttons button:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.chart-buttons strong{display:block;font-weight:600}
+.chart-buttons button[aria-pressed=true],.chart-buttons button:focus-visible{background:var(--soft);color:var(--ink)}
+.chart-buttons button[aria-pressed=true] span{color:inherit}
+.chart-data{border-top:1px solid var(--line);margin-top:14px;font-size:13px;line-height:1.75;color:var(--muted)}
+.chart-data summary{padding-top:12px;cursor:pointer;color:var(--accent)}
+.prose .chart-data table{display:table;table-layout:fixed;width:100%;font-size:13px;color:var(--text)}
+.prose .chart-data th,.prose .chart-data td{padding:6px 10px}
+.prose .chart-data p:last-child{margin-bottom:0}
+.prose .pregnancy-diagram{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr;gap:12px 24px;align-items:start}
+.pregnancy-diagram figcaption{align-self:end}
+.pregnancy-diagram figcaption h3{margin:6px 0 0;font-size:18px}
+.prose .explainer-image{grid-column:1;grid-row:1 / 3;width:100%;height:auto;max-width:320px;place-self:center;background:#fff;border-radius:12px}
+.prose .diagram-source{font-size:12px;color:var(--muted);line-height:1.85;margin:0}
+@media(max-width:560px){
+  .prose .pregnancy-diagram{display:flex;flex-direction:column;align-items:stretch}
+  .pregnancy-diagram figcaption{align-self:start}
+  .prose .explainer-image{align-self:center;max-width:260px}
+  .data-chart figcaption strong{font-size:16px}
+  .chart-buttons button{font-size:clamp(12px,3.6vw,14px)}
+  .chart-axis{font-size:11px}
+}
+@media(forced-colors:active){
+  .chart-paths,.chart-svg,.chart-tick{color:CanvasText;fill:CanvasText}
+  .chart-gridline{stroke:GrayText}
+  .chart-area{fill:none}
+  .chart-buttons button[aria-pressed=true]{outline:2px solid Highlight}
+}

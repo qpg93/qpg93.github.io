@@ -44,16 +44,21 @@ class Charts(HTMLParser):
             self.images.append(a['src'])
             assert a.get('alt') and a.get('width') and a.get('height')
         if tag == 'figure' and 'data-chart' in classes:
-            self.current = {'key': a['data-chart-key'], 'dots': 0, 'buttons': 0, 'tables': 0, 'lines': 0, 'values': [], 'labels': []}
+            self.current = {'key': a['data-chart-key'], 'points': [], 'line': [], 'markers': 0,
+                            'range': [], 'buttons': 0, 'tables': 0, 'values': [], 'labels': []}
             self.charts.append(self.current)
         if tag == 'figure' and 'pregnancy-diagram' in classes:
             self.diagrams += 1
         if self.current is not None:
-            if 'chart-dot' in classes:
-                x, y = float(a['cx']), float(a['cy'])
+            if 'chart-halo' in classes:
+                x, y = (float(a[k].rstrip('%')) for k in ('cx', 'cy'))
                 assert math.isfinite(x) and math.isfinite(y)
-                assert 72 <= x <= 640 and 42 <= y <= 250
-                self.current['dots'] += 1
+                assert 0 <= x <= 100 and 0 <= y <= 100
+                self.current['points'].append((x, y))
+            if 'chart-dot' in classes:
+                self.current['markers'] += 1
+            if tag == 'rect':
+                self.current['range'].append((a['x'], a['y']))
             if 'data-chart-point' in a:
                 self.current['buttons'] += 1
                 self.current['values'].append(a['data-value'])
@@ -61,8 +66,8 @@ class Charts(HTMLParser):
             if tag == 'table':
                 self.current['tables'] += 1
             if 'chart-line' in classes:
-                self.current['lines'] += 1
-                assert 'NaN' not in a['points'] and 'Inf' not in a['points']
+                assert not self.current['line']
+                self.current['line'] = [tuple(map(float, xy.split(','))) for xy in a['points'].split()]
 
     def handle_endtag(self, tag):
         if tag == 'figure':
@@ -84,7 +89,8 @@ assert not any('阅读说明' in text for text in [page, source])
 assert 'CC BY-NC-SA 4.0' in page
 assert len(parsed.charts) == 9
 assert parsed.diagrams == 2
-assert parsed.reading_notes == 2
+assert parsed.reading_notes == 6
+assert 'chart-grid' in page and '800–850</strong>' in page
 assert '参考界值' in page and '回望着猜一猜' in page
 assert '术语速查' in page
 expected = {
@@ -103,7 +109,13 @@ for chart in parsed.charts:
     assert chart['values'] == expected[chart['key']], f'Data mismatch: {chart["key"]}'
     if chart['key'] in ('bpd', 'hc', 'ac', 'fl'):
         assert chart['labels'] == ['16w6d', '20w6d', '22w6d', '25w6d']
-assert all(c['dots'] == c['buttons'] and c['dots'] >= 2 and c['tables'] == 1 and c['lines'] == 1 for c in parsed.charts)
+    assert chart['points'] == chart['line'], f'Misaligned markers: {chart["key"]}'
+    assert len(chart['points']) == chart['buttons'] >= 2 and chart['tables'] == 1
+    if chart['key'] == 'weight':
+        # Only the two single estimates get dots. Show the final range, not a third dot.
+        assert chart['markers'] == 2 and chart['range'] == [('100%', '20%'), ('100%', '15%')]
+    else:
+        assert chart['markers'] == chart['buttons'] and not chart['range']
 assert all(ref in parsed.ids for ref in parsed.references)
 assert 'ZgotmplZ' not in page and '<!-- raw HTML omitted -->' not in page
 assert 'date: 2026-05-16' in source

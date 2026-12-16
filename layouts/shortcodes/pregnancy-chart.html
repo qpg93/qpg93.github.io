@@ -1,53 +1,85 @@
-{{- $key := .Get 0 -}}
-{{- $chart := index .Page.Params.charts $key -}}
-{{- if not $chart -}}
-  {{- errorf "Missing chart %q in %s" $key .Page.File.Path -}}
-{{- else -}}
-  {{- $id := printf "chart-%s-%d" .Page.File.UniqueID .Ordinal -}}
-  {{- $max := float $chart.max -}}
-  {{- $xmax := float $chart.xmax -}}
-  {{- $coordinates := slice -}}
-  {{- range $chart.points -}}
-    {{- $x := add 72 (mul 568 (div (float .x) $xmax)) -}}
-    {{- $y := sub 250 (mul 208 (div (float .value) $max)) -}}
-    {{- $coordinates = $coordinates | append (printf "%.2f,%.2f" $x $y) -}}
-  {{- end -}}
+{{- $page := .Page -}}
+{{- $ordinal := .Ordinal -}}
+{{- $group := gt (len .Params) 1 -}}
+{{- if $group }}<div class="chart-grid">{{ end -}}
+{{- range $key := .Params -}}
+  {{- $chart := index $page.Params.charts $key -}}
+  {{- if not $chart -}}
+    {{- errorf "Missing chart %q in %s" $key $page.File.Path -}}
+  {{- else -}}
+    {{- $id := printf "chart-%s-%d-%s" $page.File.UniqueID $ordinal $key -}}
+    {{- $max := float $chart.max -}}
+    {{- $xmax := float $chart.xmax -}}
+    {{- $points := slice -}}
+    {{- $coordinates := slice -}}
+    {{- range $chart.points -}}
+      {{- $x := printf "%.3f" (mul 100 (div (float .x) $xmax)) -}}
+      {{- $y := printf "%.3f" (sub 100 (mul 100 (div (float .value) $max))) -}}
+      {{- $coordinates = $coordinates | append (printf "%s,%s" $x $y) -}}
+      {{- $value := .display | default (printf "%v %s" .value $chart.unit) -}}
+      {{- $short := printf "%v" .value -}}
+      {{- if ge .value 1000 }}{{ $short = lang.FormatNumber 0 .value }}{{ end -}}
+      {{- if and .low .high -}}
+        {{- $short = printf "%v–%v" .low .high -}}
+      {{- else if $chart.estimated -}}
+        {{- $short = printf "≈%v" .value -}}
+      {{- end -}}
+      {{- $points = $points | append (dict "x" $x "y" $y "label" .label "value" $value "short" $short "low" .low "high" .high) -}}
+    {{- end -}}
 <figure class="data-chart{{ if $chart.estimated }} data-chart-estimated{{ end }}" data-chart data-chart-key="{{ $key }}">
-  <figcaption id="{{ $id }}-caption"><span class="eyebrow">{{ $chart.kicker }}</span><h3>{{ $chart.title }}</h3><p>{{ $chart.description }}</p></figcaption>
-  <div class="chart-scroll">
-    <svg class="chart-svg" viewBox="0 0 720 310" role="img" aria-labelledby="{{ $id }}-title {{ $id }}-desc">
-      <title id="{{ $id }}-title">{{ $chart.title }}</title>
-      <desc id="{{ $id }}-desc">{{ $chart.description }}. {{ range $chart.points }}{{ .label }}: {{ .display | default (printf "%v %s" .value $chart.unit) }}; {{ end }}</desc>
-      <text class="chart-axis-label" x="72" y="22">{{ $chart.unit }}</text>
-      {{ range seq 0 4 }}
-        {{ $y := sub 250 (mul . 52) }}
-        <line class="chart-gridline" x1="72" x2="640" y1="{{ $y }}" y2="{{ $y }}" />
-        <text class="chart-tick" x="58" y="{{ add $y 4 }}" text-anchor="end">{{ mul (div $max 4) . }}</text>
-      {{ end }}
-      <polyline class="chart-line" points="{{ delimit $coordinates " " }}" />
-      <line class="chart-cursor" x1="72" x2="72" y1="42" y2="250" hidden />
-      {{ range $index, $point := $chart.points }}
-        {{ $x := add 72 (mul 568 (div (float $point.x) $xmax)) }}
-        {{ $y := sub 250 (mul 208 (div (float $point.value) $max)) }}
-        {{ if and $point.low $point.high }}
-          {{ $lowY := sub 250 (mul 208 (div (float $point.low) $max)) }}
-          {{ $highY := sub 250 (mul 208 (div (float $point.high) $max)) }}
-          <g class="chart-range"><line x1="{{ $x }}" x2="{{ $x }}" y1="{{ $lowY }}" y2="{{ $highY }}" /><line x1="{{ sub $x 8 }}" x2="{{ add $x 8 }}" y1="{{ $lowY }}" y2="{{ $lowY }}" /><line x1="{{ sub $x 8 }}" x2="{{ add $x 8 }}" y1="{{ $highY }}" y2="{{ $highY }}" /></g>
-        {{ end }}
-        <circle class="chart-dot" cx="{{ $x }}" cy="{{ $y }}" r="5" data-chart-dot="{{ $index }}"><title>{{ $point.label }}: {{ $point.display | default (printf "%v %s" $point.value $chart.unit) }}</title></circle>
-        <text class="chart-tick" x="{{ $x }}" y="278" text-anchor="middle">{{ $point.label }}</text>
-      {{ end }}
-      <text class="chart-axis-label" x="640" y="302" text-anchor="end">{{ $chart.axis }}</text>
+  <figcaption id="{{ $id }}-caption">
+    <span class="chart-kicker" lang="en">{{ $chart.kicker }}</span>
+    <strong>{{ $chart.title }}</strong>
+    <span class="chart-unit">{{ $chart.unit }}</span>
+  </figcaption>
+  <div class="chart-plot">
+    {{/* Scale only the paths. Labels and markers keep their size on narrow screens. */}}
+    <svg class="chart-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {{ if not $chart.estimated }}<polygon class="chart-area" points="0,100 {{ delimit $coordinates " " }} 100,100" />{{ end }}
+      <polyline class="chart-line" points="{{ delimit $coordinates " " }}" vector-effect="non-scaling-stroke" />
     </svg>
+    <svg class="chart-svg" width="100%" height="100%" role="img" aria-labelledby="{{ $id }}-title {{ $id }}-desc">
+      <title id="{{ $id }}-title">{{ $chart.title }}</title>
+      <desc id="{{ $id }}-desc">{{ $chart.description }} {{ range $points }}{{ .label }}: {{ .value }}; {{ end }}</desc>
+      {{ range seq 0 4 }}
+        {{ $y := sub 100 (mul . 25) }}
+        <line class="chart-gridline" x2="100%" y1="{{ $y }}%" y2="{{ $y }}%" />
+        <text class="chart-tick" x="-12" y="{{ $y }}%" dy=".35em" text-anchor="end">{{ lang.FormatNumber 0 (mul (div $max 4) .) }}</text>
+      {{ end }}
+      {{ range $index, $point := $points }}
+        <g class="chart-point" data-chart-dot="{{ $index }}">
+          <line class="chart-guide" x1="{{ .x }}%" x2="{{ .x }}%" y1="{{ .y }}%" y2="100%" />
+          <circle class="chart-halo" cx="{{ .x }}%" cy="{{ .y }}%" r="10" />
+          {{ if and .low .high }}
+            {{ $lowY := sub 100 (mul 100 (div (float .low) $max)) }}
+            {{ $highY := sub 100 (mul 100 (div (float .high) $max)) }}
+            <g class="chart-range">
+              <line x1="{{ .x }}%" x2="{{ .x }}%" y1="{{ $lowY }}%" y2="{{ $highY }}%" />
+              {{ range $y := slice $lowY $highY }}<rect x="{{ $point.x }}%" y="{{ $y }}%" width="14" height="2" transform="translate(-7 -1)" />{{ end }}
+            </g>
+          {{ else }}
+            <circle class="chart-dot" cx="{{ .x }}%" cy="{{ .y }}%" r="4" />
+          {{ end }}
+        </g>
+      {{ end }}
+    </svg>
+    <div class="chart-axis" lang="en"><span>{{ (index $points 0).label }}</span><span>{{ $chart.axis }}</span><span>{{ (index (last 1 $points) 0).label }}</span></div>
   </div>
-  <div class="chart-tooltip" data-chart-tooltip aria-hidden="true" hidden></div>
-  <div class="chart-controls" hidden>
-    <div class="chart-buttons" role="group" aria-label="Select a data point: {{ $chart.title }}">
-      {{ range $index, $point := $chart.points }}<button type="button" data-chart-point="{{ $index }}" data-label="{{ $point.label }}" data-value="{{ $point.display | default (printf "%v %s" $point.value $chart.unit) }}" aria-pressed="false">{{ $point.label }}</button>{{ end }}
-    </div>
-    <output class="chart-readout" aria-live="polite" aria-atomic="true">{{ if $chart.estimated }}Select a point to see its estimate.{{ else }}Select a point to see its recorded value.{{ end }}</output>
+  <div class="chart-buttons" role="group" aria-labelledby="{{ $id }}-caption" lang="en">
+    {{ range $index, $point := $points }}
+      <button type="button" disabled data-chart-point="{{ $index }}" data-label="{{ .label }}" data-value="{{ .value }}" aria-label="{{ .label }}: {{ .value }}" aria-pressed="false"><span>{{ .label }}</span><strong>{{ .short }}</strong></button>
+    {{ end }}
   </div>
-  <details class="chart-data"><summary>View recorded data</summary><table><caption>{{ $chart.title }} ({{ $chart.unit }})</caption><thead><tr><th scope="col">{{ $chart.axis }}</th><th scope="col">{{ if $chart.estimated }}Chat-based estimate{{ else }}Recorded value{{ end }}</th></tr></thead><tbody>{{ range $chart.points }}<tr><th scope="row">{{ .label }}</th><td>{{ .display | default (printf "%v" .value) }}</td></tr>{{ end }}</tbody></table></details>
-  <p class="chart-note">{{ $chart.note }}</p>
+  <details class="chart-data">
+    <summary lang="en">{{ if $chart.estimated }}Estimates &amp; limitations{{ else }}Data &amp; notes{{ end }}</summary>
+    <p>{{ $chart.description }}</p>
+    <table lang="en" aria-labelledby="{{ $id }}-caption">
+      <thead><tr><th scope="col">{{ $chart.axis }}</th><th scope="col">{{ if $chart.estimated }}Chat-based estimate{{ else }}Recorded value{{ end }}</th></tr></thead>
+      <tbody>{{ range $points }}<tr><th scope="row">{{ .label }}</th><td>{{ .value }}</td></tr>{{ end }}</tbody>
+    </table>
+    <p>{{ $chart.note }}</p>
+  </details>
 </figure>
+  {{- end -}}
 {{- end -}}
+{{- if $group }}</div>{{ end -}}
