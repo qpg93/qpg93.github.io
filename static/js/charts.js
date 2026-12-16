@@ -1,46 +1,34 @@
-// Values are always visible. Selection links the evenly spaced labels to the time scale.
-for (const chart of document.querySelectorAll('[data-chart]')) {
-  const svg = chart.querySelector('.chart-svg');
-  const buttons = [...chart.querySelectorAll('[data-chart-point]')];
-  const points = [...chart.querySelectorAll('[data-chart-dot]')];
-  if (!svg || !buttons.length || buttons.length !== points.length) continue;
-  const positions = points.map(point => parseFloat(point.querySelector('.chart-halo').getAttribute('cx')));
+// A visit is one column across the growth plots. All readings are visible without JS.
+for (const record of document.querySelectorAll('[data-record]')) {
+  const rows = [...record.querySelectorAll('.plot')].map(plot => [...plot.querySelectorAll('.sample')]);
+  const headings = record.querySelectorAll('.visit-head span');
   let active = -1;
-
   function select(index) {
     if (active === index) return;
     active = index;
-    buttons.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === index));
-      points[i].classList.toggle('is-active', i === index);
-    });
+    rows.forEach(row => row.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index))));
+    headings.forEach((label, i) => label.classList.toggle('selected', i === index));
   }
-
-  function locate(event) {
-    const rect = svg.getBoundingClientRect();
-    if (!rect.width) return;
-    const x = 100 * (event.clientX - rect.left) / rect.width;
-    select(positions.reduce((best, value, i) => Math.abs(value - x) < Math.abs(positions[best] - x) ? i : best, 0));
-  }
-  svg.addEventListener('pointermove', locate);
-  svg.addEventListener('pointerdown', locate);
-  buttons.forEach((button, index) => {
+  rows.forEach((row, r) => row.forEach((button, i) => {
     button.disabled = false;
-    button.addEventListener('click', () => select(index));
-    button.addEventListener('focus', () => select(index));
-    button.addEventListener('pointerenter', () => select(index));
+    button.addEventListener('focus', () => select(i));
+    button.addEventListener('click', () => select(i));
+    button.addEventListener('pointerenter', () => select(i));
     button.addEventListener('keydown', event => {
-      const count = buttons.length;
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % count;
-      if (event.key === 'ArrowLeft') next = (index + count - 1) % count;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = count - 1;
-      if (next !== undefined) {
+      let target;
+      switch (event.key) {
+        case 'ArrowLeft': target = row[(i + row.length - 1) % row.length]; break;
+        case 'ArrowRight': target = row[(i + 1) % row.length]; break;
+        case 'ArrowUp': target = rows[r - 1]?.[i]; break;
+        case 'ArrowDown': target = rows[r + 1]?.[i]; break;
+        case 'Home': target = row[0]; break;
+        case 'End': target = row[row.length - 1]; break;
+        default: return;
+      }
+      if (target) {
         event.preventDefault();
-        buttons[next].focus();
+        target.focus();
       }
     });
-  });
-  select(buttons.length - 1);
+  }));
 }

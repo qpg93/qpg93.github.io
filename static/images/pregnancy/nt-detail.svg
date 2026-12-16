@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <title>Nuchal translucency: location and enlarged detail</title>
+  <desc>Conceptual side view of the fetal head and neck. The blue band is the space beneath the skin behind the neck. Not to scale.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff3e9"/><stop offset="1" stop-color="#f4e1df"/>
+    </linearGradient>
+    <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eef6fc"/><stop offset="1" stop-color="#e1e4fa"/>
+    </linearGradient>
+    <clipPath id="portrait"><circle cx="171" cy="150" r="132"/></clipPath>
+    <clipPath id="inset"><circle cx="494" cy="150" r="97"/></clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="171" cy="150" r="139" stroke="#9eadd0" stroke-opacity=".55"/>
+    <g clip-path="url(#portrait)">
+      <circle cx="171" cy="150" r="132" fill="url(#wash)"/>
+      <path d="M140 317 Q144 264 162 239 Q181 217 167 201 C154 195 131 204 124 194 Q121 191 122 183 Q112 180 115 174 Q109 172 110 165 L102 163 Q96 161 103 155 L111 145 C78 122 108 59 162 52 C225 43 264 99 247 151 C237 184 266 195 282 243 L309 318Z" fill="url(#paper)" stroke="#99655f" stroke-width="2.2"/>
+      <path d="M218 71 C254 97 243 136 233 159 Q229 172 239 194 C229 187 218 174 219 159 Q243 106 218 71Z" fill="#ebc9c3" opacity=".56"/>
+      <path d="M111 145 Q117 145 122 141 M110 165 Q115 166 117 165 M115 174 Q120 172 124 174 M122 183 L127 182 M134 146 Q143 153 151 145 M141 149 L140 152 M136 148 L134 150 M129 137 Q137 132 148 136" stroke="#99655f" stroke-width="1.8"/>
+      <path d="M187 149 C186 129 211 133 203 151 C201 157 196 162 191 159 M192 145 C196 138 201 145 196 150" stroke="#c18a7d" stroke-width="2"/>
+      <path d="M165 201 Q183 204 198 187 Q192 202 172 212Z" fill="#eccac4"/>
+      <path d="M167 201 Q180 202 190 195 M216 199 Q202 189 189 208 L148 256 Q140 266 132 252 L114 226 C121 209 108 202 103 202 C100 196 93 197 94 203 Q81 199 78 207 Q74 211 78 214 Q75 222 86 225 L94 231 L115 290 Q126 308 149 293 L209 234" fill="url(#paper)" stroke="#99655f" stroke-width="2.1"/>
+      <path d="M94 203 Q101 206 102 211 M82 207 Q92 207 97 214 M78 214 Q89 214 93 220 M160 274 Q180 257 187 239" stroke="#c18a7d" stroke-width="1.6"/>
+      <path d="M252 119 C252 162 223 161 266 212 Q241 170 253 141 Q256 130 252 119Z" fill="#93c3ed" stroke="#416797" stroke-width="1.6"/>
+    </g>
+    <path d="M262 146 L434 61 M267 186 L438 232" stroke="#839acb" stroke-width="1.4" stroke-dasharray="4 6"/>
+    <circle cx="249" cy="167" r="25" stroke="#3765a8" stroke-width="2.4"/>
+    <circle cx="494" cy="150" r="105" stroke="#9eadd0" stroke-opacity=".6"/>
+    <g clip-path="url(#inset)">
+      <circle cx="494" cy="150" r="97" fill="url(#wash)"/>
+      <path d="M530 36 Q427 141 521 265 H383 V36Z" fill="url(#paper)"/>
+      <path d="M530 36 Q427 141 521 265 Q488 139 534 47Z" fill="#93c3ed" stroke="#416797" stroke-width="2"/>
+      <path d="M532 42 Q491 143 527 259" stroke="#fff6ee" stroke-width="6"/>
+      <path d="M537 45 Q496 143 532 259" stroke="#99655f" stroke-width="2"/>
+      <path d="M484 150 H507 M490 144 L484 150 490 156 M501 144 L507 150 501 156" stroke="#233d6d" stroke-width="2.6"/>
+    </g>
+  </g>
+</svg>

@@ -7,10 +7,11 @@ tags: [family, pregnancy]
 author: qpg93
 lang: zh-CN
 draft: false
+biometryTitle: Yoyo 的四次超声
 charts:
   cervix:
-    kicker: MATERNAL HEALTH · CERVICAL LENGTH
-    title: Emma 的宫颈长度记录
+    plot: length
+    title: Emma 的宫颈长度
     description: 两次经阴道测量分别记录为 42 mm 和 35 mm，两次均记录宫颈内口闭合。
     unit: mm
     axis: Gestational age (LMP-based)
@@ -19,9 +20,8 @@ charts:
     points:
       - {x: 0, label: 16w6d, value: 42}
       - {x: 28, label: 20w6d, value: 35}
-    note: 两个点来自不同检查。连线不表示持续缩短的速度，也不能单独诊断宫颈机能问题或预测早产，需结合测量方式、症状及临床判断。
+    note: 两次检查只能反映当时的宫颈长度，无法得出持续缩短的速度。诊断宫颈机能问题或评估早产风险，还需结合测量方式、症状及临床判断。
   bpd:
-    kicker: YOYO · BPD
     title: 双顶径
     description: 四次中孕检查的双顶径（BPD）记录，按日期间隔排列。
     unit: mm
@@ -35,7 +35,6 @@ charts:
       - {x: 63, label: 25w6d, value: 62}
     note: 图中没有标准百分位参考带，不据此判断偏大、偏小或发育是否正常；孕周未替代医生的临床校正。
   hc:
-    kicker: YOYO · HC
     title: 头围
     description: 四次检查中转录的胎儿头围（HC），不与双顶径混用。
     unit: mm
@@ -49,7 +48,6 @@ charts:
       - {x: 63, label: 25w6d, value: 234}
     note: 仅呈现已记录的测量值，不填补检查间隙，也不使用头围推断智力或未来发育。
   ac:
-    kicker: YOYO · AC
     title: 腹围
     description: 四次超声中的胎儿腹围（AC），与孕周一起保留。
     unit: mm
@@ -63,7 +61,6 @@ charts:
       - {x: 63, label: 25w6d, value: 213}
     note: 腹围是超声生物测量的一部分，不能仅凭本图判断营养是否充足、糖代谢状况或胎儿生长受限。
   fl:
-    kicker: YOYO · FL
     title: 股骨长
     description: 四次检查的股骨长（FL）分别为 22、34、38 和 47 mm。
     unit: mm
@@ -77,8 +74,7 @@ charts:
       - {x: 63, label: 25w6d, value: 47}
     note: 股骨长不等于胎儿全身长度，也不据此预测出生身长或成年身高。
   hcg:
-    kicker: EARLY PREGNANCY · RECORDED VALUES
-    title: 早孕阶段的 HCG 记录
+    title: 一周里的五次 HCG 检查
     description: 以首次采样为第 0 天，按实际日期间隔排列五次记录，不公开采样日期。
     unit: mIU/mL
     axis: Days since first sample
@@ -92,8 +88,8 @@ charts:
       - {x: 7, label: Day 7, value: 67225}
     note: 前三项来自个人提供的数据，后两项来自资料汇编转录的稀释复测定量值。只有采样日期、没有完整采样时刻，不计算精确翻倍时间。连线只帮助阅读，不能用于排除异位妊娠或判断妊娠结局。
   crl:
-    kicker: ULTRASOUND · CROWN–RUMP LENGTH
-    title: 从 2 mm 的胚芽开始
+    plot: length
+    title: 头臀长，从 2 毫米开始
     description: 从首次记录到原始心管搏动的那次检查起，展示后续头臀长（CRL）的记录。
     unit: mm
     axis: Days since first heartbeat record
@@ -105,10 +101,9 @@ charts:
       - {x: 5, label: Day 5, value: 8}
       - {x: 28, label: Day 28, value: 32}
       - {x: 44, label: Day 44, value: 65}
-    note: 数据来自资料汇编转录的超声记录，尚未逐份核对原报告。横轴为相对天数，不是孕周；连线不代表每天都有测量，也不是标准生长曲线。
+    note: 数据来自资料汇编转录的超声记录，尚未逐份核对原报告。左侧是距首次记录到心管搏动的天数，不是孕周。每一行对应一次测量，条形长度表示当次头臀长，并非标准生长曲线。
   weight:
-    kicker: CHAT-BASED ESTIMATES · NOT REPORT MEASUREMENTS
-    title: 胎儿体重：聊天中的估算
+    title: Yoyo 的体重（聊天估算）
     description: 这些数值是此前聊天依据超声测量给出的估算，不是报告记载的估重，更不是实际称重。
     unit: g
     axis: Gestational age (LMP-based)
@@ -121,8 +116,8 @@ charts:
       - {x: 35, label: 25w6d, value: 825, low: 800, high: 850, display: "800–850 g (range; midpoint plotted)"}
     note: 最后一项原始估算为 800–850 g，图上仅以区间中点 825 g 定位，同时画出范围。估算方法与原始计算过程未完整留存，未独立验证；虚线不代表真实增重轨迹，不用于计算百分位、判断生长受限或预测出生体重。
   ogtt:
-    kicker: ONE TEST · THREE TIME POINTS
-    title: 一次糖耐量检查的三个数值
+    plot: stems
+    title: 喝糖水前后的血糖
     description: 本次 75 g OGTT 的空腹、服糖后 1 小时及 2 小时血糖记录。
     unit: mmol/L
     axis: Time after glucose load
@@ -231,7 +226,7 @@ Yoyo，量到 65 毫米那次，你已经会动了。约 13 周的报告里，�
 
 “NT 是什么？”
 
-原来，这回量的是你脖子后面一层薄薄的液体。看下面这张教材里的图，顺着箭头就能找到那一小段。那是颈后透明层，厚度是早孕筛查的参考之一，光靠它还做不了诊断。
+原来，这回量的是你脖子后面一层薄薄的液体。左图圈起来的那一抹蓝色，放大了看，就是右图箭头标出的那一小段。它叫颈后透明层，厚度是早孕筛查的参考之一，光靠它还做不了诊断。
 
 {{< pregnancy-diagram "nt" >}}
 
@@ -246,7 +241,7 @@ Yoyo，量到 65 毫米那次，你已经会动了。约 13 周的报告里，�
 | 约 23 周，中孕结构筛查 | 转录内容列出了多项胎儿结构，未转录出明确重大结构异常的提示 | 不把“未报告异常”写成“全部问题均已排除” |
 | 约 26 周，常规超声 | 记录胎心、胎动，胎位为臀位；羊水指数 9.7 cm | 这是当次检查的记录，不据此预判分娩方式 |
 
-无创产前筛查（NIPT）通过抽血评估部分染色体异常的风险，并非取出 Yoyo 的组织进行确诊。约 23 周的结构筛查还记录了侧脑室宽度 **5.7 mm**、小脑横径 **24 mm**、小脑延髓池宽度 **6.7 mm**、肱骨长 **37 mm**。教材图仅用来说明位置，不是 Yoyo 的影像，也不能用来自行测量。
+无创产前筛查（NIPT）通过抽血评估部分染色体异常的风险，并非取出 Yoyo 的组织进行确诊。约 23 周的结构筛查还记录了侧脑室宽度 **5.7 mm**、小脑横径 **24 mm**、小脑延髓池宽度 **6.7 mm**、肱骨长 **37 mm**。示意图只标出大致位置，没有按实际比例画，不能用来自行测量。
 
 {{< /reading-note >}}
 
@@ -260,7 +255,7 @@ Emma，有两次检查刚好隔了四个星期。那四个星期里，Yoyo 的�
 
 {{< pregnancy-chart "cervix" >}}
 
-四个星期，画在图上，两个点之间一条线就过去了。
+四个星期，落在纸上，两行就写完了。
 
 可你一天一天是怎么过的呢？那阵子吃得怎么样，晚上睡得好不好？有没有哪里不舒服，出门活动方不方便？又有哪些事能让你舒服一点？这些我从报告里找不到。Emma，这一段我想留给你讲。
 
@@ -268,7 +263,7 @@ Emma，有两次检查刚好隔了四个星期。那四个星期里，Yoyo 的�
 
 Yoyo，最早一个头臀长就能回答的问题，后来得分开说了。头有多宽，绕一圈有多大，肚子呢？还有大腿里那根骨头，叫股骨。16 周 6 天那次量出来是 22 毫米，九周后，已经有 47 毫米了。
 
-这九周里，有四次检查把这几项都记全了。每一项都比前一次大。四张图里的纵轴刻度各不相同，看看同一项前后怎么变就好。
+这九周里，有四次检查把这几项都记全了。我把同一天量的数排在一列，横着读过去，哪一行都是一次比一次大。各行刻度不同，不能直接比线条的高低。
 
 {{< pregnancy-chart "bpd" "hc" "ac" "fl" >}}
 
@@ -335,7 +330,7 @@ Yoyo，还记得前面那个加号吗？后来我们连你的小心脏一分钟�
 
 {{< pregnancy-diagram "position" >}}
 
-至于小腿是伸着还是蜷着，光凭“臀位”可猜不出来。教材图里前三种都是臀位，最后一种是横位时的肩先露。图是用来认方向的，不能照着它自己转胎位。
+左边是小屁股朝下，右边是脑袋朝下。至于你那天小腿是伸着还是蜷着，光凭“臀位”两个字可猜不出来。图里画的只是两种朝向，不能照着它自己转胎位。
 
 那时候你还可能转身。等到孕晚期，如果还是臀位，再和产科团队商量 Emma 怎么分娩。
 
@@ -355,7 +350,7 @@ Yoyo，还记得前面那个加号吗？后来我们连你的小心脏一分钟�
 | HCG、孕酮、雌二醇 | 随孕周、检测方法及个体差异变化，不能给本文套一条通用“正常线” | HCG 多次上升，另外两项为单次记录 | 上升或某次数值在参考范围内，都不能单独排除异位妊娠或保证后续结局 |
 | PI、RI、羊水和胎盘指标 | 分别结合孕周、测量方式及整体检查；羊水池深度与 AFI 不是同一指标 | 保留各自单位与名称，不做混合趋势 | 超出所用方案的参考界值时需要产科评估，不由单次波形、厚度或一张图直接决定用药与分娩安排 |
 
-来源：[NHS Genomics Education：NT](https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/nuchal-translucency/)、[NICE NG25：早产预防建议](https://www.nice.org.uk/guidance/ng25/chapter/Recommendations)、[Cambridge University Hospitals：侧脑室增宽](https://www.cuh.nhs.uk/patient-information/ventriculomegaly/)、[WHO：妊娠期首次发现高血糖的诊断分类](https://www.who.int/publications/i/item/WHO-NMH-MND-13.2)。正文已写出理解所需的要点，不需要打开外链才能继续阅读。
+来源：[NHS Genomics Education：NT](https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/nuchal-translucency/)、[NICE NG25：早产预防建议](https://www.nice.org.uk/guidance/ng25/chapter/Recommendations)、[Cambridge University Hospitals：侧脑室增宽](https://www.cuh.nhs.uk/patient-information/ventriculomegaly/)、[WHO：妊娠期首次发现高血糖的诊断分类](https://www.who.int/publications/i/item/WHO-NMH-MND-13.2)。
 
 {{< /reading-note >}}
 
@@ -377,12 +372,15 @@ Emma，下一回，我们先写写你吧。哪怕只写那天吃了点什么，�
 
 ### 图示与延伸阅读
 
-- [OpenStax 护理教材：早孕检查，图 13.3](https://openstax.org/books/maternal-newborn-nursing/pages/13-1-prenatal-testing-during-the-first-trimester)：NT 位置图。
-- [OpenStax 护理教材：影响分娩过程的因素，图 15.9](https://openstax.org/books/maternal-newborn-nursing/pages/15-1-factors-influencing-the-process-of-labor-and-birth)：胎位对照图。两张图均按 CC BY-NC-SA 4.0 非商业用途原样转载，版权归 Rice University / OpenStax，完整署名见图注。
+{{< reading-note "插画出处和医学参考" >}}
+
+- [Servier Medical Art — Fetus](https://smart.servier.com/smart_image/smart-fetus/)：胎位示意图采用同一幅线稿，缩放并旋转作对照。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+- [OpenStax 护理教材：早孕检查，图 13.3](https://openstax.org/books/maternal-newborn-nursing/pages/13-1-prenatal-testing-during-the-first-trimester)：[NT 位置原图](/images/pregnancy/nuchal-translucency.webp)。
+- [OpenStax 护理教材：影响分娩过程的因素，图 15.9](https://openstax.org/books/maternal-newborn-nursing/pages/15-1-factors-influencing-the-process-of-labor-and-birth)：[胎位对照原图](/images/pregnancy/fetal-presentations.webp)。前三种为臀位，最后一种是横位时的肩先露。两张教材原图均出自 Rice University / OpenStax《Maternal-Newborn Nursing》，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 原样转载。
 - [NHS — 12-week scan](https://www.nhs.uk/pregnancy/your-pregnancy-care/12-week-scan/)：NT 概念与筛查说明。
 - [NHS — Fibroids](https://www.nhs.uk/conditions/fibroids/)：子宫肌瘤的一般定义；不将网页上的一般治疗内容直接套用到孕期。
 - [MedlinePlus — Pregnancy Test](https://medlineplus.gov/lab-tests/pregnancy-test/)：hCG 与妊娠检测。
 - [MedlinePlus — Prenatal Cell-Free DNA Screening](https://medlineplus.gov/lab-tests/prenatal-cell-free-dna-screening/)：NIPT、三体与筛查和诊断的区别。
 - [NHS — What happens if your baby is breech?](https://www.nhs.uk/pregnancy/labour-and-birth/if-your-baby-is-breech/)：臀位含义与孕晚期处理的一般介绍。
 
-图表使用内联 SVG；两张教材插图由本站加载，不需要读者访问来源网站才能看图。没有使用个人检查截图。
+{{< /reading-note >}}

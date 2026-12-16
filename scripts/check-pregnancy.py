@@ -43,29 +43,33 @@ class Charts(HTMLParser):
         if tag == 'img':
             self.images.append(a['src'])
             assert a.get('alt') and a.get('width') and a.get('height')
-        if tag == 'figure' and 'data-chart' in classes:
+        if 'data-chart-key' in a:
             self.current = {'key': a['data-chart-key'], 'points': [], 'line': [], 'markers': 0,
-                            'range': [], 'buttons': 0, 'tables': 0, 'values': [], 'labels': []}
+                            'range': [], 'lengths': [], 'stems': [], 'tables': 0, 'values': [], 'labels': []}
             self.charts.append(self.current)
+        if 'data-notes' in a:
+            self.current = next(c for c in self.charts if c['key'] == a['data-notes'])
         if tag == 'figure' and 'pregnancy-diagram' in classes:
             self.diagrams += 1
         if self.current is not None:
-            if 'chart-halo' in classes:
-                x, y = (float(a[k].rstrip('%')) for k in ('cx', 'cy'))
-                assert math.isfinite(x) and math.isfinite(y)
-                assert 0 <= x <= 100 and 0 <= y <= 100
-                self.current['points'].append((x, y))
-            if 'chart-dot' in classes:
+            if 'mark' in classes:
                 self.current['markers'] += 1
-            if tag == 'rect':
-                self.current['range'].append((a['x'], a['y']))
+            if 'interval' in classes:
+                self.current['range'].append(a['style'])
+            if tag == 'rect' and 'opacity' not in a:
+                self.current['lengths'].append(float(a['width']))
+            if tag == 'line':
+                self.current['stems'].append(tuple(float(a[k].rstrip('%')) for k in ('x1', 'y1')))
             if 'data-chart-point' in a:
-                self.current['buttons'] += 1
+                x, y = map(float, re.findall(r'--[xy]:([\d.]+)%', a['style']))
+                assert 0 <= x <= 100 and 0 <= y <= 100
+                assert a.get('aria-label') == f'{a["data-label"]}: {a["data-value"]}'
+                self.current['points'].append((x, y))
                 self.current['values'].append(a['data-value'])
                 self.current['labels'].append(a['data-label'])
             if tag == 'table':
                 self.current['tables'] += 1
-            if 'chart-line' in classes:
+            if tag == 'polyline':
                 assert not self.current['line']
                 self.current['line'] = [tuple(map(float, xy.split(','))) for xy in a['points'].split()]
 
@@ -76,12 +80,13 @@ class Charts(HTMLParser):
 
 parsed = Charts()
 parsed.feed(page)
-allowed_images = {
-    '/images/pregnancy/nuchal-translucency.webp',
-    '/images/pregnancy/fetal-presentations.webp',
-}
-assert len(parsed.images) == 2 and set(parsed.images) == allowed_images, 'Only approved textbook illustrations are allowed'
-for image in parsed.images:
+references = ['/images/pregnancy/nuchal-translucency.webp', '/images/pregnancy/fetal-presentations.webp']
+assert parsed.images == ['/images/pregnancy/nt-detail.svg'] + ['/images/pregnancy/servier-fetus.webp'] * 2
+assert all(image in parsed.links for image in references)
+assert 'https://smart.servier.com/smart_image/smart-fetus/' in parsed.links
+assert 'https://creativecommons.org/licenses/by/4.0/' in parsed.links
+assert 'https://creativecommons.org/licenses/by-nc-sa/4.0/' in parsed.links
+for image in parsed.images + references:
     assert (root / image.lstrip('/')).is_file()
 assert (root / 'images/pregnancy/ATTRIBUTION.txt').is_file()
 assert not any('wikipedia.org' in link or 'wikimedia.org' in link for link in parsed.links)
@@ -89,8 +94,8 @@ assert not any('阅读说明' in text for text in [page, source])
 assert 'CC BY-NC-SA 4.0' in page
 assert len(parsed.charts) == 9
 assert parsed.diagrams == 2
-assert parsed.reading_notes == 6
-assert 'chart-grid' in page and '800–850</strong>' in page
+assert parsed.reading_notes == 7
+assert 'record-matrix' in page and '800–850</strong>' in page
 assert '参考界值' in page and '回望着猜一猜' in page
 assert '术语速查' in page
 expected = {
@@ -109,13 +114,20 @@ for chart in parsed.charts:
     assert chart['values'] == expected[chart['key']], f'Data mismatch: {chart["key"]}'
     if chart['key'] in ('bpd', 'hc', 'ac', 'fl'):
         assert chart['labels'] == ['16w6d', '20w6d', '22w6d', '25w6d']
-    assert chart['points'] == chart['line'], f'Misaligned markers: {chart["key"]}'
-    assert len(chart['points']) == chart['buttons'] >= 2 and chart['tables'] == 1
+        assert [x for x, _ in chart['points']] == [0, 44.444, 66.667, 100]
+    assert len(chart['points']) == len(chart['values']) >= 2 and chart['tables'] == 1
+    if chart['key'] in ('crl', 'cervix'):
+        scale = 80 if chart['key'] == 'crl' else 50
+        assert chart['lengths'] == [100 * float(v.split()[0]) / scale for v in chart['values']]
+        continue
+    coordinates = chart['stems'] if chart['key'] == 'ogtt' else chart['line']
+    assert len(coordinates) == len(chart['points'])
+    assert all(math.dist(a, b) < .001 for a, b in zip(chart['points'], coordinates))
     if chart['key'] == 'weight':
         # Only the two single estimates get dots. Show the final range, not a third dot.
-        assert chart['markers'] == 2 and chart['range'] == [('100%', '20%'), ('100%', '15%')]
+        assert chart['markers'] == 2 and chart['range'] == ['top:15%;bottom:80%']
     else:
-        assert chart['markers'] == chart['buttons'] and not chart['range']
+        assert chart['markers'] == len(chart['points']) and not chart['range']
 assert all(ref in parsed.ids for ref in parsed.references)
 assert 'ZgotmplZ' not in page and '<!-- raw HTML omitted -->' not in page
 assert 'date: 2026-05-16' in source
@@ -126,9 +138,9 @@ assert 'Emma' in source and 'Yoyo' in source
 assert not re.search(r'妈妈|妻子|\b\d{17}[\dXx]\b|(?<!\d)1[3-9]\d{9}(?!\d)|\d{1,3}\s*岁', source)
 # Preserve the article date, but do not include calendar dates for visits.
 assert not re.search(r'202[67][-年/]\d{1,2}[-月/]\d{1,2}', source.replace('date: 2026-05-16', ''))
-for marker in ['800–850', '825', 'CHAT-BASED ESTIMATES', '宫颈', '116.25', '3353', '4.13', '6.74', '5.49']:
+for marker in ['800–850', '825', 'Chat estimates', '宫颈', '116.25', '3353', '4.13', '6.74', '5.49']:
     assert marker in page, marker
 assert 'https://www.nhs.uk/pregnancy/your-pregnancy-care/12-week-scan/' in page
 assert 'https://www.nhs.uk/pregnancy/labour-and-birth/if-your-baby-is-breech/' in page
 assert (root / 'js/charts.js').is_file() and (root / 'css/charts.css').is_file()
-print('OK: 9 accessible SVG charts, 2 licensed local textbook images, terminology, ranges, data tables and metadata/privacy guards')
+print('OK: 9 chart series, aligned visits, estimates, tables, illustrations, licenses and privacy guards')

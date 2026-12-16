@@ -1,65 +1,141 @@
-/* Keep the scale proportional to elapsed time, and the type at reading size. */
-.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:16px;align-items:start;margin:28px 0}
-.prose .data-chart,.prose .pregnancy-diagram{
-  --ink:var(--accent);min-width:0;margin:28px 0;padding:clamp(16px,3vw,24px);
-  border:1px solid var(--line);border-radius:18px;background:var(--surface);
-  font-variant-numeric:tabular-nums;
+/* In-line journal figures. Only the marks scale; type stays at reading size. */
+.prose .record {
+  --ink: var(--accent);
+  --gutter: 32px;
+  --label: 100px;
+  margin: 36px auto 44px;
+  max-width: 650px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
-.prose .chart-grid .data-chart{margin:0;padding:18px}
-.prose [data-chart-key=cervix],.prose [data-chart-key=ogtt],.prose [data-chart-key=hcg]{--ink:var(--violet)}
-.prose .data-chart-estimated{--ink:var(--coral)}
-.data-chart figcaption{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 10px;line-height:1.5}
-.chart-kicker{grid-column:1/-1;color:var(--ink);font-size:11px;font-weight:600;letter-spacing:.09em}
-.data-chart figcaption strong{font-size:18px;font-weight:600;text-wrap:pretty}
-.chart-unit,.chart-axis,.chart-tick,.chart-buttons span{font-size:12px;color:var(--muted)}
-.chart-plot{position:relative;height:clamp(146px,26vw,204px);margin:24px 20px 60px 40px}
-[data-chart-key=hcg] .chart-plot{margin-left:58px}
-.chart-grid .chart-plot{height:132px}
-.chart-paths,.chart-svg{display:block;overflow:visible;color:var(--ink)}
-.chart-paths{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.chart-svg{position:relative;touch-action:pan-y pinch-zoom}
-.chart-tick{fill:var(--muted)}
-.chart-gridline{stroke:var(--line);stroke-dasharray:3 4}
-.chart-area{fill:currentColor;fill-opacity:.065}
-.chart-line{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.chart-dot{fill:var(--surface);stroke:currentColor;stroke-width:2.25}
-.chart-halo,.chart-guide{visibility:hidden}
-.chart-halo{fill:currentColor;opacity:.15}
-.chart-guide{stroke:currentColor;stroke-dasharray:3 4;opacity:.65}
-.chart-point.is-active .chart-halo,.chart-point.is-active .chart-guide{visibility:visible}
-.chart-point.is-active .chart-dot{fill:currentColor}
-.data-chart-estimated .chart-line{stroke-dasharray:6 6}
-.chart-range line{stroke:currentColor;stroke-width:2}
-.chart-range rect{fill:currentColor}
-.chart-axis{display:flex;justify-content:space-between;gap:8px;text-align:center;line-height:1.4;margin:12px -16px 0}
-.chart-axis span:first-child,.chart-axis span:last-child{white-space:nowrap}
-.chart-buttons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px}
-.chart-buttons button{border:0;border-radius:10px;padding:7px 0;line-height:1.5;min-height:48px;background:transparent;color:inherit;font-size:14px;font-variant-numeric:tabular-nums}
-.chart-buttons button:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
-.chart-buttons strong{display:block;font-weight:600}
-.chart-buttons button[aria-pressed=true],.chart-buttons button:focus-visible{background:var(--soft);color:var(--ink)}
-.chart-buttons button[aria-pressed=true] span{color:inherit}
-.chart-data{border-top:1px solid var(--line);margin-top:14px;font-size:13px;line-height:1.75;color:var(--muted)}
-.chart-data summary{padding-top:12px;cursor:pointer;color:var(--accent)}
-.prose .chart-data table{display:table;table-layout:fixed;width:100%;font-size:13px;color:var(--text)}
-.prose .chart-data th,.prose .chart-data td{padding:6px 10px}
-.prose .chart-data p:last-child{margin-bottom:0}
-.prose .pregnancy-diagram{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr;gap:12px 24px;align-items:start}
-.pregnancy-diagram figcaption{align-self:end}
-.pregnancy-diagram figcaption h3{margin:6px 0 0;font-size:18px}
-.prose .explainer-image{grid-column:1;grid-row:1 / 3;width:100%;height:auto;max-width:320px;place-self:center;background:#fff;border-radius:12px}
-.prose .diagram-source{font-size:12px;color:var(--muted);line-height:1.85;margin:0}
-@media(max-width:560px){
-  .prose .pregnancy-diagram{display:flex;flex-direction:column;align-items:stretch}
-  .pregnancy-diagram figcaption{align-self:start}
-  .prose .explainer-image{align-self:center;max-width:260px}
-  .data-chart figcaption strong{font-size:16px}
-  .chart-buttons button{font-size:clamp(12px,3.6vw,14px)}
-  .chart-axis{font-size:11px}
+.prose [data-record=hcg], .prose [data-record=cervix], .prose [data-record=ogtt] { --ink: var(--violet) }
+.prose [data-record=weight] { --ink: var(--coral); --gutter: 40px }
+.record figcaption { display: flex; align-items: center; gap: 14px; margin-bottom: 20px }
+.record figcaption::after { content: ''; height: 1px; flex: 1; background: var(--line) }
+.record figcaption strong { font-size: 17px; font-weight: 600; letter-spacing: .01em }
+.record-unit { order: 1; font-size: 13px; color: var(--muted) }
+.record-foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; line-height: 1.6 }
+.record-foot > span { float: left; max-width: calc(100% - 112px) }
+.chart-data { display: flow-root }
+.chart-data[open] { display: block }
+.chart-data summary { margin-left: auto; width: fit-content; color: var(--accent); cursor: pointer }
+.record-foot::after { content: ''; display: block; clear: both }
+.chart-data section { clear: both; padding-top: 1px; font-size: 14px; line-height: 1.85 }
+.prose .chart-data table { display: table; table-layout: fixed; width: 100%; color: var(--text); font-size: 13px }
+.chart-data caption { color: var(--muted); padding-bottom: 8px; text-align: left }
+.prose .chart-data p:last-child { margin-bottom: 0 }
+
+/* Coordinates are percentages of a shared plot box, with a zero baseline. */
+.plot { position: relative; color: var(--ink); min-width: 0 }
+.plot-line, .plot-stems { padding: 24px var(--gutter) 30px }
+.plot-line .plot { height: clamp(154px, 28vw, 204px); box-shadow: 0 1px var(--line) }
+.trace { display: block; width: 100%; height: 100%; overflow: visible }
+.trace polyline { stroke-linecap: round; stroke-linejoin: round }
+.is-estimate polyline { stroke-dasharray: 4 6 }
+.sample {
+  appearance: none; border: 0; border-radius: 6px; margin: 0; padding: 0;
+  color: inherit; background: none; line-height: 1.2; white-space: nowrap;
+  font-size: 15px; font-variant-numeric: tabular-nums;
 }
-@media(forced-colors:active){
-  .chart-paths,.chart-svg,.chart-tick{color:CanvasText;fill:CanvasText}
-  .chart-gridline{stroke:GrayText}
-  .chart-area{fill:none}
-  .chart-buttons button[aria-pressed=true]{outline:2px solid Highlight}
+.sample:disabled { opacity: 1; cursor: default; -webkit-text-fill-color: currentColor }
+.sample strong { font-weight: 600; color: var(--text) }
+.sample-time, .visit-head { font-size: 13px; color: var(--muted) }
+.plot-line .sample, .plot-stems .sample {
+  position: absolute; top: 0; left: var(--x); transform: translateX(-50%);
+  width: 44px; height: 100%; overflow: visible;
+}
+.plot-line .sample-time, .plot-stems .sample-time,
+.plot-line .sample strong, .plot-stems .sample strong {
+  position: absolute; left: 50%; transform: translateX(-50%); pointer-events: none;
+}
+.plot-line .sample-time, .plot-stems .sample-time { top: calc(100% + 12px) }
+.plot-line .sample strong, .plot-stems .sample strong {
+  bottom: calc(100% - var(--y) + 12px);
+  text-shadow: 0 0 3px var(--bg), 0 0 5px var(--bg);
+}
+.mark, .interval { position: absolute; left: 50%; color: var(--ink); pointer-events: none }
+.mark {
+  top: var(--y); width: 10px; height: 10px; transform: translate(-50%, -50%);
+  border: 2px solid currentColor; border-radius: 50%; background: var(--bg);
+}
+.interval { width: 16px; border-block: 2px solid; transform: translateX(-50%) }
+.interval::before { content: ''; position: absolute; inset: 0 auto 0 calc(50% - 1px); border-left: 2px solid }
+.is-estimate .sample:last-child strong { color: var(--ink); bottom: calc(100% - var(--y) + 17px) }
+.plot-line .sample::before {
+  content: ''; position: absolute; left: 50%; top: var(--y); bottom: 0;
+  border-left: 1px dashed currentColor; opacity: .25;
+}
+.plot-stems .mark { background: currentColor; width: 12px; height: 12px }
+.plot-stems .plot { height: 148px; box-shadow: none }
+[data-record=ogtt] .plot-stems { padding-inline: 13%; padding-top: 0 }
+[data-record=ogtt] .plot::before { content: ''; position: absolute; inset: auto -12% 0; border-top: 1px solid var(--line) }
+
+/* Rulers use lengths rather than slopes for closely spaced visits or paired exams. */
+.plot-length .sample { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 2.3em; align-items: center; width: 100%; min-height: 44px; gap: 12px; text-align: left }
+.length { width: 100%; height: 8px; border-radius: 4px }
+.length rect:last-child { opacity: .78 }
+.plot-length strong { text-align: right }
+
+/* One date header for four independently scaled measurements. */
+.visit-head { position: relative; height: 26px; margin: 0 var(--gutter) 0 calc(var(--label) + var(--gutter)) }
+.visit-head span { position: absolute; transform: translateX(-50%) }
+.record-matrix .series { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; padding: 26px 0 10px }
+.record-matrix .plot { margin-inline: var(--gutter); height: 68px }
+.record-matrix .series-name { font-size: 15px; font-weight: 550 }
+.series-name small { display: block; margin-top: 4px; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .08em }
+.record-matrix .sample::before { top: -26px; border-left: 1px solid var(--line); opacity: .85; z-index: -1 }
+.record-matrix .sample strong { background: var(--bg); padding-inline: 2px; font-size: 14px; bottom: calc(100% - var(--y) + 9px) }
+.record-matrix .mark { width: 8px; height: 8px }
+.record-matrix .series + .series { border-top: 1px solid var(--line) }
+.record-matrix .plot { box-shadow: none }
+.record-matrix .record-foot { margin-top: 2px }
+.sample[aria-pressed=true] :is(strong, .sample-time), .visit-head .selected { color: var(--ink) }
+.sample[aria-pressed=true] .mark { background: currentColor; outline: 4px solid var(--soft) }
+.sample[aria-pressed=true] .interval { background: var(--orb-pink) }
+.sample[aria-pressed=true] .length rect:last-child { opacity: 1 }
+.record-matrix .sample[aria-pressed=true]::before { background: var(--soft); border: 0; width: 38px; margin-left: -19px; border-radius: 6px; opacity: .65 }
+
+/* Illustration plates and credits. */
+.prose .pregnancy-diagram { margin: 36px auto; max-width: 580px; text-align: center }
+.nt-detail { display: block; width: 100%; height: auto }
+.orientations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; padding: 0 3%; font-size: 14px; font-weight: 550 }
+.vignette {
+  display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; aspect-ratio: 1; margin-bottom: 18px;
+  background: linear-gradient(135deg, var(--orb-pink), var(--soft));
+  border-radius: 50%; outline: 1px solid var(--line); outline-offset: 6px;
+}
+.orientations > div + div .vignette { background: linear-gradient(135deg, var(--soft), var(--orb-violet)) }
+.prose .vignette img { display: block; width: 50%; height: auto; border-radius: 0 }
+.orientations > div + div img { transform: rotate(180deg) }
+.pregnancy-diagram figcaption { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.7 }
+.prose .pregnancy-diagram a { color: inherit; text-decoration-color: var(--line) }
+.prose .pregnancy-diagram a:hover { color: var(--accent) }
+@media (max-width: 550px) {
+  .prose .record { --label: 56px; --gutter: 24px; margin-block: 30px 38px }
+  .prose [data-record=weight] { --gutter: 32px }
+  .record figcaption strong { font-size: 16px }
+  .sample, .record-matrix .sample strong { font-size: 13px }
+  .sample-time, .visit-head { font-size: 12px }
+  .record-matrix .series-name { font-size: 14px }
+  .record-matrix .plot { height: 56px }
+  .record-matrix .sample { width: min(42px, 22%) }
+  [data-record=hcg] .sample { width: min(42px, 14%) }
+  [data-record=hcg] .sample-time span { display: none }
+  /* Stagger the two closest labels without moving the data points. */
+  [data-record=hcg] .sample:nth-of-type(2) strong { bottom: auto; top: calc(var(--y) + 11px); background: var(--bg) }
+  [data-record=hcg] .sample:nth-of-type(3) strong { bottom: calc(100% - var(--y) + 17px) }
+  .record-foot > span { float: none; display: block; max-width: none; margin-bottom: 8px }
+  .chart-data summary { margin: 0; padding-block: 4px }
+  .pregnancy-diagram figcaption { font-size: 11px }
+}
+@media (max-width: 360px) {
+  .prose .record-matrix { --label: 46px; --gutter: 20px }
+  .visit-head { font-size: 11px }
+  [data-record=hcg] .sample { font-size: 12px }
+}
+@media (forced-colors: active) {
+  .plot { color: CanvasText }
+  .trace polygon { fill: none }
+  .sample[aria-pressed=true] { outline: 2px solid Highlight }
 }

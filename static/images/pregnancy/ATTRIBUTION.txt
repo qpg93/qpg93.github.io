@@ -1,7 +1,23 @@
-Third-party educational illustrations
-====================================
-These images are not personal medical records. They retain their original
-license and are not relicensed under the repository's Apache-2.0 license.
+Educational illustrations
+========================
+These images are not personal medical records. The third-party images retain
+their respective licenses and are not relicensed under Apache-2.0.
+
+nt-detail.svg
+Original schematic by qpg93. Location only, not to scale.
+Reference: https://www.genomicseducation.hee.nhs.uk/genotes/knowledge-hub/nuchal-translucency/
+
+servier-fetus.webp
+Adapted from Fetus, Servier Medical Art (Les Laboratoires Servier).
+Source: https://smart.servier.com/smart_image/smart-fetus/
+Original: https://smart.servier.com/wp-content/uploads/2016/10/Foetus3T.png
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Resized and converted to WebP. The second view is rotated 180 degrees.
+These views illustrate orientation, not gestational age or an individual scan.
+
+OpenStax reference plates
+-------------------------
 
 Author / copyright holder: Rice University / OpenStax
 Book: Maternal-Newborn Nursing
