@@ -1,6 +1,6 @@
 <article class="post-card">
-  <div class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}"># {{ .LinkTitle }}</a>{{ end }}</div>
-  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  <h3{{ with .Params.lang }} lang="{{ . }}"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title }}<span aria-hidden="true"> ↗</span></a></h3>
   <p{{ with .Params.lang }} lang="{{ . }}"{{ end }}>{{ .Description | default (.Summary | plainify | htmlUnescape | truncate 160) }}</p>
-  <a class="read-link" href="{{ .RelPermalink }}" aria-label="Read: {{ .Title }}">Read entry <span aria-hidden="true">↗</span></a>
+  {{ with .GetTerms "tags" }}<div class="post-meta">{{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
 </article>

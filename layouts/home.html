@@ -1,29 +1,29 @@
 {{ define "main" }}
 <section class="hero" aria-labelledby="home-title">
-  <div class="eyebrow"><span class="status-dot"></span> A PERSONAL SPACE</div>
-  <div class="hero-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
-  <h1 id="home-title"><span class="hero-highlight">Stay curious.</span><br>Keep notes<span class="accent">.</span></h1>
-  <div class="hero-bottom"><p>A place for things worth remembering.<br>Life, little experiments, and discoveries along the way.</p><span class="hero-index" aria-hidden="true">Notes / Stories / Ideas</span></div>
+  <div>
+    <p class="eyebrow">{{ site.Params.description }}</p>
+    <h1 id="home-title">Notes on <span>life<span class="accent">.</span></span></h1>
+    <p class="intro">Family stories, small discoveries, and other things I want to remember.</p>
+    <a class="text-link" href="{{ "about/" | relURL }}">About me <span aria-hidden="true">↗</span></a>
+  </div>
+  {{ partial "notebook.html" . }}
 </section>
-<div class="home-grid">
-  <section aria-labelledby="posts-title">
-    <div class="section-heading"><h2 id="posts-title">Latest entries<span class="count">{{ len (where site.RegularPages "Section" "posts") }}</span></h2><span class="eyebrow">THE JOURNAL</span></div>
+<section aria-labelledby="posts-title" class="journal">
+  <div class="journal-tools">
+    <h2 id="posts-title">Latest entries</h2>
     <div class="search" hidden>
       <label class="sr-only" for="search-input">Search posts</label>
-      <span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search titles, content, or tags…" autocomplete="off" data-index="{{ "search.json" | relURL }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="search-input" type="search" placeholder="Search entries or tags" autocomplete="off" data-index="{{ "search.json" | relURL }}">
       <kbd aria-hidden="true">/</kbd>
     </div>
-    <div id="search-results" hidden></div>
-    <p id="search-status" class="muted" role="status" aria-live="polite"></p>
-    <div id="post-list">
-      {{ $paginator := .Paginate (where site.RegularPages "Section" "posts") }}
-      {{ range $paginator.Pages }}{{ partial "post-card.html" . }}{{ else }}<p class="empty-state">No posts yet. A new story starts here.</p>{{ end }}
-      {{ partial "pagination.html" . }}
-    </div>
-  </section>
-  <aside class="sidebar" aria-label="About this blog">
-    <section class="about-card"><span class="eyebrow">BEHIND THE WORDS</span><div class="profile-monogram" aria-hidden="true">q.</div><h2>Hi, I'm qpg93.</h2><p>A personal blog.<br>A little room to think out loud.</p><a class="text-link" href="{{ "about/" | relURL }}">More about me <span aria-hidden="true">↗</span></a></section>
-    {{ with site.Taxonomies.tags }}<section class="sidebar-tags"><div class="section-heading"><h2>Explore by tag</h2><span aria-hidden="true">↙</span></div><div class="tag-list">{{ range .Alphabetical }}<a class="tag" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}<span>{{ .Count }}</span></a>{{ end }}</div></section>{{ end }}
-  </aside>
-</div>
+  </div>
+  <p id="search-status" class="muted" role="status" aria-live="polite"></p>
+  <div id="search-results" hidden></div>
+  <div id="post-list">
+    {{ $paginator := .Paginate (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+    {{ range $paginator.Pages }}{{ partial "post-card.html" . }}{{ else }}<p class="empty-state">No entries yet.</p>{{ end }}
+    {{ partial "pagination.html" . }}
+  </div>
+</section>
 {{ end }}

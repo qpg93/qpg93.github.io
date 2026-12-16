@@ -36,19 +36,26 @@
   }
   function card(post) {
     const article = element('article', 'post-card');
-    const meta = element('div', 'post-meta');
-    const date = element('time', '', post.date.replaceAll('-', '.'));
+    const label = new Date(post.date).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+    });
+    const date = element('time', '', label);
     date.dateTime = post.date;
-    meta.append(date);
-    for (const tag of post.tags || []) meta.append(element('span', '', `# ${tag}`));
     const heading = element('h3');
     const link = element('a', '', post.title);
     link.href = post.url;
+    const arrow = element('span', '', ' ↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(arrow);
     heading.append(link);
-    const read = element('a', 'read-link', 'Read entry ↗');
-    read.href = post.url;
-    read.setAttribute('aria-label', `Read: ${post.title}`);
-    article.append(meta, heading, element('p', '', post.description), read);
+    const description = element('p', '', post.description);
+    heading.lang = description.lang = post.lang || 'en';
+    article.append(date, heading, description);
+    if (post.tags?.length) {
+      const meta = element('div', 'post-meta');
+      for (const tag of post.tags) meta.append(element('span', '', `#${tag}`));
+      article.append(meta);
+    }
     return article;
   }
   input.addEventListener('input', async () => {
