@@ -1,5 +1,5 @@
 ---
-title: "iPhone 显示 192 kHz，为什么 DX5 II 只有 44.1？"
+title: "用 Debian 搭建 AirPlay 数播"
 description: "戴着 HD 660S2 听 Apple Music，顺着 Helvum 的两根线，查清 Debian 上的 AirPlay 音乐和桌面声音各自去了哪里。"
 date: 2026-12-20T00:33:00+08:00
 slug: airplay-dx5
