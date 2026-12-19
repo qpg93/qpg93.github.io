@@ -3,7 +3,7 @@ title: "共同成长的日子（持续更新）"
 description: "陪 Emma 和 Yoyo 走过孕期：从等待确认到一次次看见成长"
 date: 2026-05-16
 slug: baby
-tags: [family, pregnancy]
+tags: [family, pregnancy, prenatal-care, journal]
 author: qpg93
 lang: zh-CN
 draft: false

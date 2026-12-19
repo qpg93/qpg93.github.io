@@ -2,7 +2,7 @@
 title: "从这里开始"
 date: 2024-10-09
 slug: init
-tags: [notice]
+tags: [notice, blog, writing, journal]
 author: qpg93
 lang: zh-CN
 ---

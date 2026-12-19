@@ -68,7 +68,11 @@ assert len({p['url'] for p in posts}) == len(posts), 'Duplicate post URLs'
 post = next(p for p in posts if p['url'] == '/init/')
 assert post['date'] == '2024-10-09'
 assert '在此记录想记录的一切。' in post['content']
-assert post['tags'] == ['notice'] and post['lang'] == 'zh-CN'
+assert 'notice' in post['tags'] and post['lang'] == 'zh-CN'
+for entry in posts:
+    for tag in entry['tags']:
+        assert tag in pages[ROOT / 'tags/index.html'].ids, f'Missing tag anchor: {tag}'
+        assert f'/tags/{tag}/' in pages[resolve(entry['url'])].links, f'Missing tag link: {tag}'
 assert all(p['url'] != '/about/' for p in posts)
 home = pages[ROOT / 'index.html']
 assert {'home-title', 'posts-title', 'post-list', 'search-input', 'search-status', 'search-results'} <= home.ids
