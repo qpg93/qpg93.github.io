@@ -1,5 +1,5 @@
 ---
-title: "用 Debian 搭建 AirPlay 数播"
+title: "我的桌面听歌配置"
 description: "戴着 HD 660S2 听 Apple Music，顺着 Helvum 的两根线，查清 Debian 上的 AirPlay 音乐和桌面声音各自去了哪里。"
 date: 2026-12-20T00:33:00+08:00
 slug: airplay-dx5
