@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
+  <title id="title">我的桌面耳机系统</title>
+  <desc id="desc">iPhone 把音乐通过 AirPlay 交给 Debian，电脑用 USB 连着 DX5 II，右侧是接耳机线的 HD 660S2。设备外观为示意。</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e3edff"/><stop offset="1" stop-color="#f6f5fc"/></linearGradient>
+    <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#586276"/><stop offset=".5" stop-color="#323b51"/><stop offset="1" stop-color="#171f30"/></linearGradient>
+    <linearGradient id="art" x2="1" y2="1"><stop stop-color="#ffab83"/><stop offset=".6" stop-color="#fa6078"/><stop offset="1" stop-color="#7756cd"/></linearGradient>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#151d2e"/><circle cx="3" cy="3" r="1.45" fill="#566072"/></pattern>
+    <g id="pad">
+      <ellipse rx="58" ry="94" fill="#192132" stroke="#131b28" stroke-width="5"/>
+      <ellipse rx="45" ry="80" fill="url(#metal)" stroke="#596073" stroke-width="4"/>
+      <ellipse rx="36" ry="70" fill="url(#mesh)" stroke="#0e1728" stroke-width="4"/>
+      <path d="M-34 -33Q-48 0 -34 35" fill="none" stroke="#d5915d" stroke-width="3"/>
+      <circle r="13" fill="#151d2e" stroke="#d89d70" stroke-width="2"/><path d="M-6 1L-1 -5M0 5L6 -1" stroke="#e1ae82" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-6 93V107H6V93" fill="#252e42"/>
+    </g>
+  </defs>
+  <rect width="960" height="520" fill="url(#sky)"/>
+  <path d="M0 344Q415 314 960 323V520H0Z" fill="#d1def3"/>
+  <path d="M0 348Q415 318 960 327" stroke="#fff" stroke-width="3" fill="none"/>
+  <g fill="#243664" fill-opacity=".12"><ellipse cx="451" cy="401" rx="221" ry="19"/><ellipse cx="777" cy="404" rx="135" ry="14"/><ellipse cx="121" cy="404" rx="90" ry="11"/></g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g transform="translate(43 106) rotate(-5 80 148)">
+      <rect width="158" height="298" rx="30" fill="#131c30" stroke="#53617a" stroke-width="4"/>
+      <rect x="9" y="9" width="140" height="280" rx="23" fill="#fff"/>
+      <rect x="53" y="16" width="51" height="13" rx="7" fill="#131c30"/>
+      <rect x="22" y="46" width="114" height="114" rx="11" fill="url(#art)"/>
+      <circle cx="79" cy="103" r="39" fill="#311c4f"/><circle cx="79" cy="103" r="30" stroke="#735084" fill="none"/><circle cx="79" cy="103" r="15" fill="#ffb48f"/><circle cx="79" cy="103" r="4" fill="#fff"/>
+      <text x="79" y="189" font-size="17" font-weight="700" fill="#242c44">Lossless</text>
+      <path d="M25 207H133" stroke="#d5dae5" stroke-width="4"/><path d="M25 207H73" stroke="#e9436d" stroke-width="4"/>
+      <path d="M70 226V248M86 226V248" stroke="#1d2840" stroke-width="8"/>
+      <path d="M38 230V244L28 237ZM120 230V244L130 237Z" fill="#1d2840"/>
+      <rect x="53" y="277" width="52" height="4" rx="2" fill="#1d2840"/>
+    </g>
+    <path d="M218 165Q231 179 218 193M233 154Q255 179 233 204M248 143Q279 179 248 215" fill="none" stroke="#2964de" stroke-width="6" stroke-linecap="round"/>
+    <text x="241" y="112" font-size="23" font-weight="600" fill="#2454b7">AirPlay</text>
+    <g transform="translate(293 82)">
+      <rect width="250" height="155" rx="12" fill="#374462"/><rect x="10" y="10" width="230" height="134" rx="6" fill="#161f39"/>
+      <path d="M72 60V84M85 48V96M98 62V82M111 36V108M124 49V95M137 57V87M150 41V103M163 61V83M176 55V89" stroke="#8cafff" stroke-width="7" stroke-linecap="round"/>
+      <text x="125" y="134" font-size="21" fill="#e1e9ff">Debian</text>
+      <path d="M0 155H250L274 169H-24Z" fill="#8d9bbb"/><path d="M-24 169H274" stroke="#3c4862" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path d="M560 243Q605 243 605 283" fill="none" stroke="#325ac6" stroke-width="6"/><text x="597" y="229" font-size="21" fill="#234597" font-weight="700">USB</text>
+    <path d="M241 313L271 276H596L625 313Z" fill="#606e85"/>
+    <rect x="241" y="307" width="384" height="92" rx="12" fill="url(#metal)"/>
+    <rect x="253" y="316" width="360" height="73" rx="8" fill="#101725"/>
+    <circle cx="279" cy="353" r="14" fill="#090d15" stroke="#838c9e" stroke-width="3"/><circle cx="323" cy="353" r="11" fill="#525d70" stroke="#9ba6be" stroke-width="3"/>
+    <text x="435" y="363" font-size="28" font-weight="600" fill="#96c6ff">44.1 kHz</text>
+    <circle cx="567" cy="353" r="34" fill="url(#metal)" stroke="#8791a3" stroke-width="2"/><path d="M546 333L553 340" stroke="#edeef4" stroke-width="3"/>
+    <path d="M323 354C323 486 713 456 715 401M715 411Q730 451 824 440Q868 435 855 401" fill="none" stroke="#293448" stroke-linecap="round" stroke-width="6"/>
+    <path d="M673 290C602 4 960 4 890 290" fill="none" stroke="#182136" stroke-width="29"/>
+    <path d="M659 239C637 24 924 24 904 239" fill="none" stroke="#505c72" stroke-width="7"/>
+    <path d="M702 141Q782 61 862 141" stroke="#303a4f" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <use xlink:href="#pad" transform="translate(692 300) rotate(-13)"/><use xlink:href="#pad" transform="translate(873 300) rotate(13)"/>
+    <g fill="#233858" font-size="27" font-weight="650"><text x="124" y="483">iPhone</text><text x="430" y="483">Topping DX5 II</text><text x="780" y="483">HD 660S2</text></g>
+  </g>
+</svg>

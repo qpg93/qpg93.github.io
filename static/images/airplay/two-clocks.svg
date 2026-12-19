@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="488" viewBox="0 0 840 488" role="img" aria-labelledby="title desc">
+  <title id="title">同一时刻，两块声卡使用不同的采样率</title>
+  <desc id="desc">Shairport Sync 从 16 位立体声输出到 32 位 USB 接口，两端都为 44100 Hz。并行的桌面静音测试流和内置声卡都为 48000 Hz。数据来自播放时的 pw-top 和 ALSA hw_params。</desc>
+  <rect width="840" height="488" fill="#f2f5fc"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#203452">
+    <g text-anchor="start"><text x="38" y="51" font-size="26" font-weight="700">同一时刻的两路播放</text><text x="38" y="89" fill="#50607f" font-size="22">pw-top  /  ALSA hw_params</text></g>
+    <g font-size="22" fill="#51617c"><text x="180" y="149">应用输出</text><text x="420" y="149">PipeWire</text><text x="660" y="149">声卡实际打开</text></g>
+    <path d="M180 178H660M180 336H660" stroke="#c2cde2" stroke-width="5"/>
+    <g fill="#2457be"><circle cx="180" cy="178" r="9"/><circle cx="420" cy="178" r="9"/><circle cx="660" cy="178" r="9"/>
+      <g font-size="26" font-weight="650"><text x="180" y="224">Shairport Sync</text><text x="660" y="224">DX5 II · USB</text></g>
+      <text x="420" y="241" font-size="39" font-weight="750">44.1 kHz</text>
+    </g>
+    <g fill="#8b4315"><circle cx="180" cy="336" r="9"/><circle cx="420" cy="336" r="9"/><circle cx="660" cy="336" r="9"/>
+      <g font-size="26" font-weight="650"><text x="180" y="382">desktop-probe</text><text x="660" y="382">ALC3266</text></g>
+      <text x="420" y="399" font-size="39" font-weight="750">48 kHz</text>
+    </g>
+    <g font-size="22" fill="#34496a"><text x="180" y="265">S16LE · 44100 Hz</text><text x="660" y="265">S32_LE · 44100 Hz</text><text x="180" y="423">S16LE · 48000 Hz</text><text x="660" y="423">S32_LE · 48000 Hz</text></g>
+  </g>
+</svg>

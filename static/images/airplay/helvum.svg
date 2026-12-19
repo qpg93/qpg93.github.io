@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="840" height="624" viewBox="0 0 840 624" role="img" aria-labelledby="title desc">
+  <title id="title">按 pw-link 实测重绘的 Helvum 接线图</title>
+  <desc id="desc">蓝色两根线为 Shairport Sync 的 FL、FR 到 DX5 II USB 的播放端口。橙色两根线连接桌面测试流和内置声卡。同名的蓝牙输出留空。</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.4" fill="#39425c"/></pattern>
+    <g id="box"><rect width="294" height="161" rx="18" fill="#263148" stroke="#53617c" stroke-width="1.5"/><path d="M0 58H294" stroke="#53617c"/></g>
+    <g id="source" font-size="24" fill="#e6ecff" text-anchor="end"><use xlink:href="#box"/><text x="260" y="99">output_FL</text><text x="260" y="143">output_FR</text></g>
+    <g id="sink" font-size="24" fill="#e6ecff"><use xlink:href="#box"/><text x="33" y="99">playback_FL</text><text x="33" y="143">playback_FR</text></g>
+    <g id="wire" stroke-width="5" stroke="currentColor" fill="none">
+      <path d="M332 0C406 0 436 36 508 36M332 44C406 44 436 80 508 80"/>
+      <g fill="#151e32" stroke-width="5"><circle cx="332" r="8"/><circle cx="332" cy="44" r="8"/><circle cx="508" cy="36" r="8"/><circle cx="508" cy="80" r="8"/></g>
+    </g>
+  </defs>
+  <rect width="840" height="624" fill="#141d30"/><rect width="840" height="624" fill="url(#dots)"/>
+  <g font-family="system-ui, sans-serif">
+    <use xlink:href="#source" x="38" y="38"/><use xlink:href="#sink" x="508" y="74"/>
+    <g font-size="26" font-weight="650" fill="#a4d5ff"><text x="60" y="76">Shairport Sync</text><text x="530" y="112">DX5 II · USB</text></g>
+    <use xlink:href="#wire" y="128" color="#72bdff"/>
+    <use xlink:href="#source" x="38" y="264"/><use xlink:href="#sink" x="508" y="300"/>
+    <g font-size="26" font-weight="650" fill="#ffce9c"><text x="60" y="302">desktop-probe</text><text x="530" y="338">ALC3266 Analog</text></g>
+    <use xlink:href="#wire" y="354" color="#ffb570"/>
+    <g fill="#bcc8e0" font-size="24">
+      <rect x="508" y="506" width="294" height="80" rx="18" fill="#202b40" stroke="#8592ac" stroke-width="2" stroke-dasharray="7 7"/>
+      <text x="655" y="555" text-anchor="middle">DX5 II · Bluetooth</text>
+      <text x="38" y="534" fill="#cddaff" font-weight="600">FL 左声道　FR 右声道</text>
+      <text x="38" y="576">同名的蓝牙输出不接线</text>
+    </g>
+  </g>
+</svg>
