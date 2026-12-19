@@ -1,6 +1,6 @@
 ---
-title: "我的桌面听歌配置"
-description: "戴着 HD 660S2 听 Apple Music，顺着 Helvum 的两根线，查清 Debian 上的 AirPlay 音乐和桌面声音各自去了哪里。"
+title: "桌面听歌配置"
+description: "DX5 II 搭配 HD 660S2，记录 Debian 上的 AirPlay 分流和采样率设置。"
 date: 2026-12-20T00:33:00+08:00
 slug: airplay-dx5
 tags: [hi-fi, linux, airplay, apple-music]
