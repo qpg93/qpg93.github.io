@@ -1,57 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="title desc">
-  <title id="title">我的桌面耳机系统</title>
-  <desc id="desc">iPhone 把音乐通过 AirPlay 交给 Debian，电脑用 USB 连着 DX5 II，右侧是接耳机线的 HD 660S2。设备外观为示意。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="576" viewBox="0 0 960 576" role="img" aria-labelledby="title desc">
+  <title id="title">森海塞尔 HD 660S2 与拓品 DX5 II</title>
+  <desc id="desc">左边耳罩的金属网后面是发声单元。耳机线通向右边的解码耳放，正面从左到右是插孔、屏幕、按键和音量旋钮。器材外观示意，非等比例。</desc>
   <defs>
-    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e3edff"/><stop offset="1" stop-color="#f6f5fc"/></linearGradient>
-    <linearGradient id="metal" x2="0.2" y2="1"><stop stop-color="#586276"/><stop offset=".5" stop-color="#323b51"/><stop offset="1" stop-color="#171f30"/></linearGradient>
-    <linearGradient id="art" x2="1" y2="1"><stop stop-color="#ffab83"/><stop offset=".6" stop-color="#fa6078"/><stop offset="1" stop-color="#7756cd"/></linearGradient>
-    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#151d2e"/><circle cx="3" cy="3" r="1.45" fill="#566072"/></pattern>
-    <g id="pad">
-      <ellipse rx="58" ry="94" fill="#192132" stroke="#131b28" stroke-width="5"/>
-      <ellipse rx="45" ry="80" fill="url(#metal)" stroke="#596073" stroke-width="4"/>
-      <ellipse rx="36" ry="70" fill="url(#mesh)" stroke="#0e1728" stroke-width="4"/>
-      <path d="M-34 -33Q-48 0 -34 35" fill="none" stroke="#d5915d" stroke-width="3"/>
-      <circle r="13" fill="#151d2e" stroke="#d89d70" stroke-width="2"/><path d="M-6 1L-1 -5M0 5L6 -1" stroke="#e1ae82" stroke-width="3" stroke-linecap="round"/>
-      <path d="M-6 93V107H6V93" fill="#252e42"/>
-    </g>
+    <linearGradient id="sky" x2=".92" y2=".62"><stop stop-color="#c2defe"/><stop offset=".55" stop-color="#f8f9ff"/><stop offset="1" stop-color="#f8d1c6"/></linearGradient>
+    <radialGradient id="ice"><stop stop-color="#ebfcff"/><stop offset=".72" stop-color="#9ca9ff"/><stop offset="1" stop-color="#839cee" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="white" stop-opacity=".8"/><stop offset=".24" stop-color="#f5faff" stop-opacity=".37"/><stop offset=".92" stop-color="#f5f6ff" stop-opacity=".68"/><stop offset="1" stop-color="#fff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="rim" x2="1" y2=".3"><stop stop-color="white"/><stop offset=".33" stop-color="#fff" stop-opacity=".32"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
+    <linearGradient id="band" x2="1" y2=".15"><stop stop-color="#0f121b"/><stop offset=".33" stop-color="#444959"/><stop offset=".64" stop-color="#191b25"/><stop offset=".88" stop-color="#444858"/><stop offset="1" stop-color="#151722"/></linearGradient>
+    <linearGradient id="edge" x2=".32" y2="1"><stop stop-color="#a3acbb"/><stop offset=".28" stop-color="#343743"/><stop offset=".52" stop-color="#0c1019"/><stop offset=".85" stop-color="#44495b"/><stop offset="1" stop-color="#0b0d14"/></linearGradient>
+    <radialGradient id="velour" cx=".38" cy=".4" r=".65"><stop offset=".43" stop-color="#0c0d14"/><stop offset=".63" stop-color="#343542"/><stop offset=".88" stop-color="#252631"/><stop offset="1" stop-color="#090b14"/></radialGradient>
+    <linearGradient id="knob" x1=".12" x2=".87" y2="1"><stop stop-color="#636673"/><stop offset=".4" stop-color="#292a33"/><stop offset=".68" stop-color="#101015"/><stop offset="1" stop-color="#383845"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#b26c42"/><stop offset=".5" stop-color="#ffdaa9"/><stop offset="1" stop-color="#be7856"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#1e2144" stop-opacity=".5"/><stop offset="1" stop-color="#263b89" stop-opacity="0"/></radialGradient>
+    <pattern id="mesh" width="6" height="10.4" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path fill="#42454e" fill-rule="evenodd" d="M0 0H6V10.4H0ZM0 0V2.15A2.15 2.15 0 0 0 2.15 0ZM6 0H3.85A2.15 2.15 0 0 0 6 2.15ZM3 3.05a2.15 2.15 0 1 0 .01 0ZM0 10.4H2.15A2.15 2.15 0 0 0 0 8.25ZM6 10.4V8.25A2.15 2.15 0 0 0 3.85 10.4Z"/></pattern>
+    <g id="button"><rect width="28" height="9" rx="3" fill="#09090f"/><path d="M2 2H26" stroke="#75737a" stroke-width="1.5"/></g>
   </defs>
-  <rect width="960" height="520" fill="url(#sky)"/>
-  <path d="M0 344Q415 314 960 323V520H0Z" fill="#d1def3"/>
-  <path d="M0 348Q415 318 960 327" stroke="#fff" stroke-width="3" fill="none"/>
-  <g fill="#243664" fill-opacity=".12"><ellipse cx="451" cy="401" rx="221" ry="19"/><ellipse cx="777" cy="404" rx="135" ry="14"/><ellipse cx="121" cy="404" rx="90" ry="11"/></g>
-  <g font-family="system-ui, sans-serif" text-anchor="middle">
-    <g transform="translate(43 106) rotate(-5 80 148)">
-      <rect width="158" height="298" rx="30" fill="#131c30" stroke="#53617a" stroke-width="4"/>
-      <rect x="9" y="9" width="140" height="280" rx="23" fill="#fff"/>
-      <rect x="53" y="16" width="51" height="13" rx="7" fill="#131c30"/>
-      <rect x="22" y="46" width="114" height="114" rx="11" fill="url(#art)"/>
-      <circle cx="79" cy="103" r="39" fill="#311c4f"/><circle cx="79" cy="103" r="30" stroke="#735084" fill="none"/><circle cx="79" cy="103" r="15" fill="#ffb48f"/><circle cx="79" cy="103" r="4" fill="#fff"/>
-      <text x="79" y="189" font-size="17" font-weight="700" fill="#242c44">Lossless</text>
-      <path d="M25 207H133" stroke="#d5dae5" stroke-width="4"/><path d="M25 207H73" stroke="#e9436d" stroke-width="4"/>
-      <path d="M70 226V248M86 226V248" stroke="#1d2840" stroke-width="8"/>
-      <path d="M38 230V244L28 237ZM120 230V244L130 237Z" fill="#1d2840"/>
-      <rect x="53" y="277" width="52" height="4" rx="2" fill="#1d2840"/>
+  <path fill="url(#sky)" d="M0 0H960V576H0Z"/>
+  <ellipse cx="484" cy="458" rx="679" ry="340" fill="url(#ice)"/>
+  <path d="M-22 320Q188 300 455 160T986 35V128Q798 73 502 226T-22 348Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/>
+  <path d="M-10 397Q173 410 485 252T970 122" stroke="#fff" stroke-opacity=".72" stroke-width="2" fill="none"/>
+  <path d="M0 341Q480 315 960 341V576H0Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/>
+  <ellipse cx="252" cy="409" rx="191" ry="36" fill="url(#shade)"/>
+  <ellipse cx="685" cy="402" rx="281" ry="37" fill="url(#shade)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', sans-serif">
+    <!-- The cord branches to the two sockets under the ear cups. -->
+    <g fill="none" stroke="#191c28" stroke-width="6" stroke-linecap="round">
+      <path d="M174 371C175 420 254 421 307 440M267 418Q264 431 307 440C437 464 590 451 590 389"/>
     </g>
-    <path d="M218 165Q231 179 218 193M233 154Q255 179 233 204M248 143Q279 179 248 215" fill="none" stroke="#2964de" stroke-width="6" stroke-linecap="round"/>
-    <text x="241" y="112" font-size="23" font-weight="600" fill="#2454b7">AirPlay</text>
-    <g transform="translate(293 82)">
-      <rect width="250" height="155" rx="12" fill="#374462"/><rect x="10" y="10" width="230" height="134" rx="6" fill="#161f39"/>
-      <path d="M72 60V84M85 48V96M98 62V82M111 36V108M124 49V95M137 57V87M150 41V103M163 61V83M176 55V89" stroke="#8cafff" stroke-width="7" stroke-linecap="round"/>
-      <text x="125" y="134" font-size="21" fill="#e1e9ff">Debian</text>
-      <path d="M0 155H250L274 169H-24Z" fill="#8d9bbb"/><path d="M-24 169H274" stroke="#3c4862" stroke-width="6" stroke-linecap="round"/>
+    <path d="M310 439C437 463 590 450 590 389" stroke="#8990a8" stroke-width="1.5" fill="none"/>
+    <!-- Headband, far cushion and near grille. -->
+    <path d="M114 247C79 35 316 3 330 204" stroke="#14151f" stroke-width="37" fill="none"/>
+    <path d="M113 214C98 39 308 29 331 197" stroke="url(#edge)" stroke-width="33" fill="none"/>
+    <path d="M115 198C109 66 244 13 290 147" stroke="#272832" stroke-width="19" stroke-linecap="round" fill="none"/>
+    <path d="M154 100C221 -7 352 56 359 177L307 181C294 79 214 33 154 100Z" fill="url(#band)" stroke="#434553" stroke-width="2"/>
+    <path d="M177 72C251 13 344 76 356 167" stroke="#f4f6ff" stroke-opacity=".44" stroke-width="2.5" fill="none"/>
+    <text transform="translate(286 75) rotate(55)" fill="#edbc96" font-size="10" letter-spacing="1.1">SENNHEISER</text>
+    <g transform="translate(151 266) rotate(-12)">
+      <rect x="-9" y="91" width="18" height="26" rx="6" fill="url(#band)"/>
+      <ellipse rx="72" ry="107" fill="url(#edge)" stroke="#151620" stroke-width="6"/>
+      <ellipse cx="15" rx="68" ry="103" fill="url(#velour)" stroke="#0a0a13" stroke-width="3"/>
+      <ellipse cx="23" rx="38" ry="75" fill="#10111a" stroke="#3b3b45" stroke-width="3"/>
     </g>
-    <path d="M560 243Q605 243 605 283" fill="none" stroke="#325ac6" stroke-width="6"/><text x="597" y="229" font-size="21" fill="#234597" font-weight="700">USB</text>
-    <path d="M241 313L271 276H596L625 313Z" fill="#606e85"/>
-    <rect x="241" y="307" width="384" height="92" rx="12" fill="url(#metal)"/>
-    <rect x="253" y="316" width="360" height="73" rx="8" fill="#101725"/>
-    <circle cx="279" cy="353" r="14" fill="#090d15" stroke="#838c9e" stroke-width="3"/><circle cx="323" cy="353" r="11" fill="#525d70" stroke="#9ba6be" stroke-width="3"/>
-    <text x="435" y="363" font-size="28" font-weight="600" fill="#96c6ff">44.1 kHz</text>
-    <circle cx="567" cy="353" r="34" fill="url(#metal)" stroke="#8791a3" stroke-width="2"/><path d="M546 333L553 340" stroke="#edeef4" stroke-width="3"/>
-    <path d="M323 354C323 486 713 456 715 401M715 411Q730 451 824 440Q868 435 855 401" fill="none" stroke="#293448" stroke-linecap="round" stroke-width="6"/>
-    <path d="M673 290C602 4 960 4 890 290" fill="none" stroke="#182136" stroke-width="29"/>
-    <path d="M659 239C637 24 924 24 904 239" fill="none" stroke="#505c72" stroke-width="7"/>
-    <path d="M702 141Q782 61 862 141" stroke="#303a4f" stroke-width="22" stroke-linecap="round" fill="none"/>
-    <use xlink:href="#pad" transform="translate(692 300) rotate(-13)"/><use xlink:href="#pad" transform="translate(873 300) rotate(13)"/>
-    <g fill="#233858" font-size="27" font-weight="650"><text x="124" y="483">iPhone</text><text x="430" y="483">Topping DX5 II</text><text x="780" y="483">HD 660S2</text></g>
+    <path d="M299 165L358 161L360 222H300Z" fill="url(#band)" stroke="#111624" stroke-width="3"/>
+    <g transform="translate(327 161) rotate(-6)">
+      <rect x="-24" y="-10" width="48" height="20" rx="5" fill="#171822" stroke="#61606b"/>
+      <text y="4" text-anchor="middle" font-size="9" fill="#f4c4a0">HD 660S2</text>
+    </g>
+    <g transform="translate(301 297) rotate(16)">
+      <rect x="-13" y="100" width="24" height="31" rx="6" fill="url(#band)"/>
+      <ellipse cx="-29" rx="88" ry="115" fill="url(#velour)" transform="rotate(-5)"/>
+      <ellipse cx="-9" rx="88" ry="119" fill="url(#band)" stroke="#12121c" stroke-width="4"/>
+      <ellipse rx="86" ry="117" fill="url(#edge)" stroke="#0a0e17" stroke-width="3"/>
+      <ellipse rx="78" ry="108" fill="#0c1018" stroke="#555864" stroke-width="2"/>
+      <circle r="48" stroke="#282d38" stroke-width="8" fill="#1a1b25"/>
+      <circle r="25" stroke="#393b49" stroke-width="6" fill="#0d0e14"/>
+      <path d="M-16 -99L-21 -37M21 38L13 101" stroke="#262837" stroke-width="16"/>
+      <ellipse rx="75" ry="105" fill="url(#mesh)"/>
+      <path d="M-83 -18C-75 -111 6 -151 61 -78" stroke="#b6bbc8" stroke-width="2" fill="none"/>
+      <g transform="translate(45 7) rotate(-18)"><rect x="-15" y="-11" width="30" height="22" rx="4" fill="#21212b"/><path d="M-10 7L-3 -7H10L3 7Z" fill="url(#gold)"/><path d="M-6 7Q-2 1 0 0T6 -7" stroke="#1b1a22" stroke-width="3" fill="none"/></g>
+    </g>
+    <!-- Front panel, with a cable plugged into the lower jack. -->
+    <g transform="translate(460 294)">
+      <path d="M19 91v15q15 10 34 0V91M377 91v15q17 10 34 0V91" fill="#17171e"/>
+      <path d="M0 6L44 -65Q48 -71 56 -71H377Q385 -71 389 -65L432 6Z" fill="url(#edge)"/>
+      <path d="M8 0L48 -64Q52 -68 61 -68H372Q379 -68 382 -64L424 0Z" fill="#303340"/>
+      <rect width="432" height="99" rx="7" fill="url(#knob)" stroke="#0d0e13" stroke-width="2"/>
+      <path d="M7 2H425" stroke="#888992" stroke-width="1.7"/>
+      <text x="11" y="17" font-size="10" letter-spacing="1.8" fill="white">TOPPING</text><text x="11" y="91" fill="#f7f7fb" font-size="11">DX5 II</text>
+      <circle cx="53" cy="50" r="26" fill="#080810" stroke="#62646c" stroke-width="2"/><circle cx="53" cy="50" r="19" fill="#2c2d35"/>
+      <path d="M46 43h1M59 43h1M46 57h1M59 57h1" stroke="#070913" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="115" cy="29" r="7" stroke="url(#gold)" stroke-width="2" fill="#090a0f"/><circle cx="115" cy="63" r="11" stroke="url(#gold)" stroke-width="3" fill="#090a0f"/>
+      <path d="M114 56L128 60L137 80H121L109 67Z" fill="url(#band)" stroke="#080a0f"/>
+      <path d="M129 79Q130 89 130 105" stroke="#191c28" stroke-width="6" fill="none"/>
+      <path d="M128 82V93" stroke="#545865" stroke-width="2"/>
+      <rect x="145" y="6" width="141" height="87" rx="6" fill="#080c15" stroke="#4f515c"/>
+      <path d="M146 12q0 -5 5 -5H267L183 92H151q-5 0 -5 -5Z" fill="white" opacity=".055"/>
+      <g font-weight="600" text-anchor="middle"><text x="216" y="34" font-size="15" fill="#a4d9f9">USB　PCM</text><text x="216" y="68" font-size="25" fill="#e0f6ff">44.1 kHz</text></g>
+      <use xlink:href="#button" x="298" y="20"/><use xlink:href="#button" x="298" y="45"/><use xlink:href="#button" x="298" y="70"/>
+      <circle cx="382" cy="50" r="37" fill="#0a0b11"/><circle cx="382" cy="50" r="34" fill="url(#knob)" stroke="#595967"/><circle cx="382" cy="50" r="29" fill="#262730" stroke="#14141b"/>
+    </g>
+    <g text-anchor="middle" fill="#172746">
+      <rect x="32" y="465" width="896" height="93" rx="37" fill="url(#glass)" stroke="url(#rim)" stroke-width="3"/>
+      <path d="M452 483V540" stroke="#6c7191" opacity=".36" stroke-width="2"/>
+      <g font-size="31" font-weight="700"><text x="243" y="505">HD 660S2</text><text x="690" y="505">DX5 II</text></g>
+      <g font-size="24" fill="#364366"><text x="243" y="540">森海塞尔 · 开放式耳机</text><text x="690" y="540">拓品 · 解码器与耳放</text></g>
+    </g>
   </g>
 </svg>

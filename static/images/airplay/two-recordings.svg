@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="498" viewBox="0 0 960 498" role="img" aria-labelledby="title desc">
+  <title id="title">The End of the World · 相隔四十一年的两个版本</title>
+  <desc id="desc">左边是 1962 年 Skeeter Davis 的原唱，右边是 2003 年 John Mellencamp 的翻唱。两张想象的唱片封套画着日光与星光下的同一片海，并非原版封面。</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".25"><stop stop-color="#fdcc9f"/><stop offset=".35" stop-color="#edb6b7"/><stop offset=".65" stop-color="#999cde"/><stop offset="1" stop-color="#41568e"/></linearGradient>
+    <linearGradient id="day" x2="0" y2="1"><stop stop-color="#c54a4f"/><stop offset=".74" stop-color="#ffaf6d"/><stop offset="1" stop-color="#fbe2b3"/></linearGradient>
+    <linearGradient id="night" x2=".1" y2="1"><stop stop-color="#131c42"/><stop offset=".6" stop-color="#3b5595"/><stop offset="1" stop-color="#d095c0"/></linearGradient>
+    <linearGradient id="water" x2=".13" y2="1"><stop stop-color="#3d97ac"/><stop offset="1" stop-color="#142f62"/></linearGradient>
+    <linearGradient id="shine" x2=".38" y2="1"><stop stop-color="#fff" stop-opacity=".59"/><stop offset=".48" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+    <linearGradient id="groove" x2=".52" y2="1"><stop stop-color="#191a2a"/><stop offset=".24" stop-color="#0a0a12"/><stop offset=".46" stop-color="#424357"/><stop offset=".55" stop-color="#131221"/><stop offset=".81" stop-color="#080912"/><stop offset="1" stop-color="#2e2f41"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#1d2038" stop-opacity=".6"/><stop offset="1" stop-color="#263052" stop-opacity="0"/></radialGradient>
+    <g id="disc">
+      <circle r="132" fill="url(#groove)" stroke="#101019" stroke-width="4"/>
+      <g fill="none" stroke="#999aad" stroke-opacity=".36">
+        <circle r="127"/><circle r="124"/><circle r="120"/><circle r="117"/><circle r="114"/><circle r="111"/><circle r="108"/><circle r="102"/><circle r="99"/><circle r="96"/><circle r="93"/><circle r="90"/><circle r="87"/><circle r="84"/><circle r="78"/><circle r="75"/><circle r="72"/><circle r="69"/><circle r="66"/><circle r="63"/><circle r="60"/><circle r="53"/>
+      </g>
+      <circle r="47" fill="currentColor"/><circle r="41" fill="none" stroke="#fff" opacity=".45"/><circle r="6" fill="#f1d5ca"/>
+    </g>
+    <g id="waves">
+      <path d="M0 177Q35 169 83 177T182 177T276 177V276H0Z" fill="url(#water)"/>
+      <path d="M0 204Q70 226 150 198T276 218V276H0Z" fill="#1c497a"/>
+      <path d="M0 243Q42 211 128 242T276 224V276H0Z" fill="#11284b"/>
+      <g fill="none" stroke="#fff1d3" stroke-width="2.2" stroke-linecap="round"><path d="M0 177Q35 169 83 177T182 177T276 177M0 205Q42 219 92 211M111 205Q209 165 276 218M140 245Q215 268 276 224"/><path d="M49 185H145M82 191H158M83 197H117M170 215H212M15 256H66" opacity=".65"/></g>
+    </g>
+    <g id="sleeve"><rect width="276" height="276" fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="2"/><path d="M0 0H146L36 276H0Z" fill="url(#shine)" opacity=".18"/><path d="M6 0V276" stroke="#171925" stroke-opacity=".22" stroke-width="2"/></g>
+    <path id="star" d="M0 -8Q1 -1 7 0Q1 1 0 8Q-1 1 -7 0Q-1 -1 0 -8" fill="#fff3d3"/>
+  </defs>
+  <rect width="960" height="498" fill="url(#sky)"/>
+  <path d="M-12 179Q186 -27 510 138T980 34V499H-12Z" fill="url(#shine)"/>
+  <path d="M-20 326Q280 253 522 322T980 254V512H-20Z" fill="url(#shine)" stroke="white" stroke-opacity=".6" stroke-width="2"/>
+  <ellipse cx="249" cy="361" rx="218" ry="31" fill="url(#shadow)"/><ellipse cx="706" cy="361" rx="218" ry="31" fill="url(#shadow)"/>
+  <use xlink:href="#disc" x="323" y="217" color="#e38662"/><use xlink:href="#disc" x="780" y="217" color="#8997da"/>
+  <g font-family="Georgia, 'Noto Serif', serif" fill="#fff6da">
+    <g transform="translate(59 79) rotate(-3 138 138)">
+      <rect width="276" height="276" fill="url(#day)"/>
+      <circle cx="103" cy="158" r="68" fill="#ffedac"/>
+      <path d="M158 114q12 -5 21 3q4 -13 20 -12M195 130q9 -4 15 3q5 -9 14 -8" stroke="#763b45" stroke-width="3" fill="none"/>
+      <use xlink:href="#waves"/><use xlink:href="#sleeve"/>
+      <text x="20" y="67" font-size="62" font-style="italic">1962</text>
+    </g>
+    <g transform="translate(516 79) rotate(3 138 138)">
+      <rect width="276" height="276" fill="url(#night)"/>
+      <path d="M103 91A43 43 0 1 0 151 147A48 48 0 0 1 103 91" fill="#ffeec9"/>
+      <use xlink:href="#star" x="203" y="34"/><use xlink:href="#star" x="182" y="113"/><use xlink:href="#star" x="231" y="81"/><use xlink:href="#star" x="41" y="133"/>
+      <path d="M187 65h1M239 24h1M154 88h1M64 85h1M204 144h1M23 105h1M243 121h1" stroke="#e8eaff" stroke-width="3" stroke-linecap="round"/>
+      <use xlink:href="#waves"/><path d="M0 177Q35 169 83 177T182 177T276 177V276H0Z" fill="#352575" opacity=".42"/><use xlink:href="#sleeve"/>
+      <text x="20" y="67" font-size="62" font-style="italic">2003</text>
+    </g>
+    <text x="480" y="52" text-anchor="middle" font-size="37" letter-spacing="1" font-style="italic" fill="#222442">The End of the World</text>
+  </g>
+  <rect x="34" y="396" width="892" height="76" rx="38" fill="white" fill-opacity=".63" stroke="#fff" stroke-width="2"/>
+  <path d="M480 412V456" stroke="#797e9b" opacity=".42" stroke-width="2"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans', sans-serif" font-weight="600" font-size="32" text-anchor="middle" fill="#202947">
+    <text x="252" y="445">Skeeter Davis</text><text x="703" y="445">John Mellencamp</text>
+  </g>
+</svg>

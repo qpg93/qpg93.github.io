@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="title desc">
+  <title id="title">从手机到耳机，哪一段是无线的？</title>
+  <desc id="desc">iPhone 上的 Apple Music 经 AirPlay 将音乐送到 Debian。电脑用 USB 连接 DX5 II，解码、放大后通过耳机线送到 HD 660S2。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2="1"><stop stop-color="#0c1834"/><stop offset=".54" stop-color="#19234b"/><stop offset="1" stop-color="#291c3b"/></linearGradient>
+    <radialGradient id="blue"><stop stop-color="#2b97ff"/><stop offset="1" stop-color="#3941bc" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pink"><stop stop-color="#ff857f"/><stop offset="1" stop-color="#d552b6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="frost" x1=".2" x2=".64" y2="1"><stop stop-color="#f2fcff" stop-opacity=".34"/><stop offset=".46" stop-color="#c8daff" stop-opacity=".06"/><stop offset=".8" stop-color="#efdcff" stop-opacity=".12"/><stop offset="1" stop-color="#f8edff" stop-opacity=".23"/></linearGradient>
+    <linearGradient id="glint" x2=".66" y2="1"><stop stop-color="#fff"/><stop offset=".31" stop-color="#e1e7ff" stop-opacity=".3"/><stop offset=".7" stop-color="#daeaff" stop-opacity=".2"/><stop offset="1" stop-color="#dbedff" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="light"><stop stop-color="#88e7ff"/><stop offset=".45" stop-color="#a7c0ff"/><stop offset=".68" stop-color="#efbcff"/><stop offset="1" stop-color="#ffb896"/></linearGradient>
+    <linearGradient id="album" x2=".9" y2="1"><stop stop-color="#ffc578"/><stop offset=".45" stop-color="#fe667f"/><stop offset="1" stop-color="#6f4cd7"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#bbcbe5"/><stop offset=".55" stop-color="#526182"/><stop offset="1" stop-color="#1d2236"/></linearGradient>
+  </defs>
+  <rect width="960" height="450" fill="url(#night)"/>
+  <ellipse cx="156" cy="180" rx="355" ry="315" fill="url(#blue)" opacity=".8"/>
+  <ellipse cx="852" cy="207" rx="280" ry="252" fill="url(#pink)" opacity=".6"/>
+  <path d="M-30 243Q224 19 493 170T1010 104V192Q780 422 498 209T-30 310Z" fill="url(#frost)" opacity=".62" stroke="url(#glint)" stroke-width="2"/>
+  <rect x="26" y="41" width="908" height="362" rx="60" fill="#0e112b" opacity=".28"/>
+  <rect x="26" y="34" width="908" height="362" rx="60" fill="url(#frost)" stroke="url(#glint)" stroke-width="3"/>
+  <path d="M41 119V94Q41 46 92 46H276M890 364Q875 384 849 384H740" stroke="url(#glint)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', sans-serif" text-anchor="middle" fill="#fff">
+    <!-- iPhone -->
+    <g transform="translate(77 80)">
+      <rect width="110" height="204" rx="24" fill="#0a1021" stroke="#bfd5ff" stroke-width="3"/>
+      <rect x="7" y="7" width="96" height="190" rx="18" fill="#f4f5fc"/>
+      <rect x="35" y="12" width="40" height="9" rx="5" fill="#0c1123"/>
+      <rect x="15" y="35" width="80" height="80" rx="10" fill="url(#album)"/>
+      <g fill="#fff"><path d="M45 91V59L73 53V85H69V64L49 69V91Z"/><ellipse cx="42" cy="91" rx="7" ry="5"/><ellipse cx="66" cy="85" rx="7" ry="5"/></g>
+      <path d="M18 132H92" stroke="#c1c9d8" stroke-width="4"/><path d="M18 132H53" stroke="#ed4762" stroke-width="4"/>
+      <path d="M50 150V166M60 150V166" stroke="#17233a" stroke-width="6"/><path d="M35 152V164L26 158ZM75 152V164L84 158Z" fill="#17233a"/>
+      <path d="M38 190H72" stroke="#17233a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g fill="none" stroke="#a8eeff" stroke-width="5" stroke-linecap="round"><path d="M220 182Q230 195 220 208M235 170Q255 195 235 220M250 158Q280 195 250 232"/></g>
+    <!-- Debian and the two wired segments -->
+    <g transform="translate(302 138)">
+      <rect width="164" height="115" rx="11" fill="#101429" stroke="#94aac9" stroke-width="3"/>
+      <rect x="8" y="8" width="148" height="99" rx="5" fill="#1e3262"/>
+      <path d="M29 51V63M42 42V72M55 48V66M68 29V85M81 39V75M94 47V67M107 36V78M120 47V67M133 53V61" stroke="#9be6ff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M0 113H164L181 127H-17Z" fill="url(#metal)"/><path d="M-17 127H181" stroke="#c3d1ee" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path d="M466 224H580M704 224H743Q766 224 783 254Q801 283 820 240M783 254Q851 302 884 240" stroke="#251a36" stroke-width="10" fill="none"/>
+    <path d="M466 223H580M704 223H743Q766 223 783 253Q801 282 820 239M783 253Q851 301 884 239" stroke="url(#light)" stroke-width="4" fill="none"/>
+    <g transform="translate(568 198)">
+      <path d="M0 0L14 -23H129L144 0Z" fill="url(#metal)"/>
+      <rect width="144" height="53" rx="6" fill="#131523" stroke="#b3b3cd" stroke-width="2"/>
+      <circle cx="20" cy="27" r="8" fill="#0c0b14" stroke="#f3ca91" stroke-width="3"/>
+      <rect x="36" y="9" width="60" height="35" rx="3" fill="#080d20"/>
+      <text x="66" y="34" font-size="20" font-weight="600" fill="#97efff">PCM</text>
+      <circle cx="119" cy="27" r="16" fill="url(#metal)" stroke="#74728b" stroke-width="2"/>
+    </g>
+    <path d="M807 207C779 81 923 81 895 207" stroke="#171529" stroke-width="16" fill="none"/>
+    <path d="M800 168C800 92 903 92 902 168" stroke="#e0cbde" stroke-width="3" fill="none"/>
+    <g stroke="#16172b" stroke-width="7" fill="#35384c"><rect x="795" y="183" width="32" height="62" rx="14" transform="rotate(-14 811 214)"/><rect x="875" y="183" width="32" height="62" rx="14" transform="rotate(14 891 214)"/></g>
+    <path d="M808 207L812 222M894 207L890 222" stroke="#e9ad82" stroke-width="4"/>
+    <g font-size="25" font-weight="600"><text x="243" y="133" fill="#c2fbff">AirPlay</text><text x="518" y="192">USB</text><text x="744" y="190" fill="#ffdfba">耳机线</text></g>
+    <g font-size="28" font-weight="700"><text x="133" y="325">iPhone</text><text x="384" y="325">Debian</text><text x="640" y="325">DX5 II</text><text x="841" y="325">HD 660S2</text></g>
+    <g font-size="24" fill="#e6eeff"><text x="133" y="361">点歌</text><text x="384" y="361">接收与分流</text><text x="640" y="361">解码与放大</text><text x="841" y="361">发声</text></g>
+  </g>
+</svg>

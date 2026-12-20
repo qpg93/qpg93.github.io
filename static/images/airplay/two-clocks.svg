@@ -1,19 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="488" viewBox="0 0 840 488" role="img" aria-labelledby="title desc">
-  <title id="title">同一时刻，两块声卡使用不同的采样率</title>
-  <desc id="desc">Shairport Sync 从 16 位立体声输出到 32 位 USB 接口，两端都为 44100 Hz。并行的桌面静音测试流和内置声卡都为 48000 Hz。数据来自播放时的 pw-top 和 ALSA hw_params。</desc>
-  <rect width="840" height="488" fill="#f2f5fc"/>
-  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#203452">
-    <g text-anchor="start"><text x="38" y="51" font-size="26" font-weight="700">同一时刻的两路播放</text><text x="38" y="89" fill="#50607f" font-size="22">pw-top  /  ALSA hw_params</text></g>
-    <g font-size="22" fill="#51617c"><text x="180" y="149">应用输出</text><text x="420" y="149">PipeWire</text><text x="660" y="149">声卡实际打开</text></g>
-    <path d="M180 178H660M180 336H660" stroke="#c2cde2" stroke-width="5"/>
-    <g fill="#2457be"><circle cx="180" cy="178" r="9"/><circle cx="420" cy="178" r="9"/><circle cx="660" cy="178" r="9"/>
-      <g font-size="26" font-weight="650"><text x="180" y="224">Shairport Sync</text><text x="660" y="224">DX5 II · USB</text></g>
-      <text x="420" y="241" font-size="39" font-weight="750">44.1 kHz</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="438" viewBox="0 0 960 438" role="img" aria-labelledby="title desc">
+  <title id="title">同一时刻，两块声卡各用一套时钟</title>
+  <desc id="desc">两路同时播放五秒。左边是 Shairport Sync 到 USB 解码器 DX5 II 的 44.1 kHz 音乐，右边是桌面到内置声卡 ALC3266 的 48 kHz 静音测试流。数字为实测，图标为示意。</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25"><stop stop-color="#d7eeff"/><stop offset=".52" stop-color="#e6e6ff"/><stop offset="1" stop-color="#ffded2"/></linearGradient>
+    <linearGradient id="horizon" x2=".92" y2=".4"><stop stop-color="#709bff"/><stop offset=".5" stop-color="#c3aafa"/><stop offset="1" stop-color="#ff997a"/></linearGradient>
+    <linearGradient id="frost" x1=".35" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".78"/><stop offset=".4" stop-color="#fff" stop-opacity=".34"/><stop offset=".9" stop-color="#fff" stop-opacity=".68"/><stop offset="1" stop-color="#fff" stop-opacity=".94"/></linearGradient>
+    <linearGradient id="glint" x2=".6" y2="1"><stop stop-color="#fff"/><stop offset=".39" stop-color="#fff" stop-opacity=".5"/><stop offset=".72" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <radialGradient id="shadow"><stop stop-color="#465688" stop-opacity=".3"/><stop offset="1" stop-color="#465688" stop-opacity="0"/></radialGradient>
+    <g id="lens">
+      <ellipse cx="0" cy="367" rx="223" ry="41" fill="url(#shadow)"/>
+      <rect x="-207" y="30" width="414" height="349" rx="58" fill="url(#frost)" stroke="url(#glint)" stroke-width="4"/>
+      <path d="M-197 132V87Q-197 40 -147 40H-64M195 274V319Q195 368 141 368H61" stroke="url(#glint)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-171 245H171" stroke="#fff" stroke-width="2"/>
+      <path d="M0 289V316M-7 309L0 316L7 309" fill="none" stroke="#535988" stroke-width="2.5" stroke-linecap="round"/>
     </g>
-    <g fill="#8b4315"><circle cx="180" cy="336" r="9"/><circle cx="420" cy="336" r="9"/><circle cx="660" cy="336" r="9"/>
-      <g font-size="26" font-weight="650"><text x="180" y="382">desktop-probe</text><text x="660" y="382">ALC3266</text></g>
-      <text x="420" y="399" font-size="39" font-weight="750">48 kHz</text>
+  </defs>
+  <rect width="960" height="438" fill="url(#paper)"/>
+  <path d="M-15 130Q183 35 475 170T975 129V449H-15Z" fill="url(#horizon)"/>
+  <path d="M-10 315Q180 168 461 273T970 224V445H-10Z" fill="url(#frost)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+  <use xlink:href="#lens" x="250"/><use xlink:href="#lens" x="710"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', sans-serif" text-anchor="middle">
+    <g fill="#163f91">
+      <path d="M113 83h8l13 -10v28l-13 -10h-8Z"/><path d="M143 79Q152 87 143 95M151 72Q168 87 151 102" fill="none" stroke="#163f91" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="282" y="97" font-size="31" font-weight="600">AirPlay 音乐</text>
+      <text x="250" y="206" font-size="86" font-weight="700">44.1<tspan font-size="36" dx="12">kHz</tspan></text>
     </g>
-    <g font-size="22" fill="#34496a"><text x="180" y="265">S16LE · 44100 Hz</text><text x="660" y="265">S32_LE · 44100 Hz</text><text x="180" y="423">S16LE · 48000 Hz</text><text x="660" y="423">S32_LE · 48000 Hz</text></g>
+    <g fill="#893724">
+      <path d="M586 83h8l13 -10v28l-13 -10h-8Z"/><path d="M616 80l14 14m0 -14l-14 14" stroke="#893724" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="744" y="97" font-size="31" font-weight="600">桌面静音流</text>
+      <text x="710" y="206" font-size="86" font-weight="700">48<tspan font-size="36" dx="12">kHz</tspan></text>
+    </g>
+    <g font-size="26" fill="#263457"><text x="250" y="278">来自 iPhone</text><text x="710" y="278">来自电脑</text></g>
+    <g font-size="28" font-weight="600" fill="#182441"><text x="250" y="354">DX5 II · USB</text><text x="710" y="354">内置声卡 · ALC3266</text></g>
+    <text x="480" y="420" font-size="23" fill="#37405f">同时播放 5 秒 · USB 与内置声卡的实测采样率</text>
   </g>
 </svg>
