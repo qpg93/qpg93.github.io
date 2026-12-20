@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-labelledby="title desc">
+  <title id="title">用 USB 直连 iPhone 和 DX5 II</title>
+  <desc id="desc">示意图。手机底部的 USB 数据线连到 DX5 II 后面的数字输入，前面的耳机输出连到 HD 660S2。解码器屏幕标的是 USB 输入，未标注采样率。</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#101d3d"/><stop offset=".46" stop-color="#1b2d55"/><stop offset="1" stop-color="#301d3e"/></linearGradient>
+    <radialGradient id="blue"><stop stop-color="#268cfc"/><stop offset="1" stop-color="#4445b4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="amber"><stop stop-color="#ef966c"/><stop offset="1" stop-color="#ba4893" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1=".22" x2=".58" y2="1"><stop stop-color="white" stop-opacity=".3"/><stop offset=".5" stop-color="#cfddff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+    <linearGradient id="edge" x2=".55" y2="1"><stop stop-color="#fff"/><stop offset=".43" stop-color="#e6f2ff" stop-opacity=".16"/><stop offset=".68" stop-color="#feefff" stop-opacity=".18"/><stop offset="1" stop-color="#ffe6dc"/></linearGradient>
+    <linearGradient id="metal" x2=".25" y2="1"><stop stop-color="#9eb2cf"/><stop offset=".56" stop-color="#424f6d"/><stop offset="1" stop-color="#192236"/></linearGradient>
+    <linearGradient id="cover" x2=".16" y2="1"><stop stop-color="#be4667"/><stop offset="1" stop-color="#ffbd70"/></linearGradient>
+    <path id="usb" d="M139 259C139 294 270 300 270 207V154Q270 69 363 69H409Q459 69 459 126"/>
+    <path id="cord" d="M433 209C433 291 675 321 726 231Q754 204 795 217M726 231Q799 283 863 217"/>
+  </defs>
+  <rect width="960" height="390" fill="url(#night)"/>
+  <ellipse cx="228" cy="154" rx="346" ry="254" fill="url(#blue)" opacity=".72"/>
+  <ellipse cx="815" cy="190" rx="296" ry="264" fill="url(#amber)" opacity=".63"/>
+  <path d="M-10 215Q210 19 435 178T982 59V117Q665 399 421 210T-10 270Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+  <rect x="25" y="24" width="910" height="339" rx="55" fill="url(#glass)" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M39 92Q39 37 89 37H243M893 339Q921 330 921 274" stroke="url(#edge)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans CJK SC', sans-serif" text-anchor="middle" fill="white">
+    <g xmlns:xlink="http://www.w3.org/1999/xlink" fill="none">
+      <use xlink:href="#usb" stroke="#112446" stroke-width="12"/><use xlink:href="#usb" stroke="#8de7ff" stroke-width="6"/>
+      <use xlink:href="#cord" stroke="#211b38" stroke-width="11"/><use xlink:href="#cord" stroke="#ffd4aa" stroke-width="5"/>
+    </g>
+    <g transform="translate(81 50)">
+      <rect x="48" y="198" width="20" height="19" rx="5" fill="#c9e3fc"/>
+      <rect width="116" height="205" rx="24" fill="#0b0f20" stroke="#cae2ff" stroke-width="3"/>
+      <rect x="7" y="7" width="102" height="191" rx="17" fill="#f9f5fb"/>
+      <rect x="39" y="11" width="38" height="10" rx="5" fill="#0b0f20"/>
+      <rect x="15" y="32" width="86" height="86" rx="5" fill="url(#cover)"/>
+      <circle cx="53" cy="80" r="24" fill="#fff0b0"/>
+      <path d="M15 86Q37 81 58 86T101 86V115Q101 118 96 118H20Q15 118 15 115Z" fill="#225376"/>
+      <path d="M20 104Q36 91 53 100T97 95" fill="none" stroke="#9adce6" stroke-width="2"/>
+      <path d="M22 133H94M22 141H63" stroke="#a3a6b6" stroke-linecap="round" stroke-width="4"/>
+      <path d="M53 155V173M63 155V173" stroke="#17233a" stroke-width="6"/><path d="M35 158V170L26 164ZM81 158V170L90 164Z" fill="#17233a"/>
+      <path d="M38 189H78" stroke="#17233a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(371 155)">
+      <path d="M0 0L27 -39H227L254 0Z" fill="url(#metal)"/>
+      <rect width="254" height="75" rx="8" fill="#141824" stroke="#b3bcd2" stroke-width="2"/>
+      <circle cx="28" cy="37" r="15" stroke="#868ca1" stroke-width="3" fill="#080c16"/>
+      <circle cx="62" cy="22" r="6" fill="#090c12" stroke="#feda96" stroke-width="2"/>
+      <circle cx="62" cy="49" r="9" fill="#090c12" stroke="#ffdda8" stroke-width="3"/>
+      <path d="M62 49V73" fill="none" stroke="#273046" stroke-width="10" stroke-linecap="round"/><path d="M62 67V80" stroke="#ffd4aa" stroke-width="5"/>
+      <rect x="84" y="9" width="89" height="56" rx="4" fill="#070e20"/>
+      <text x="128" y="47" fill="#a1edff" font-size="26" font-weight="700">USB</text>
+      <g stroke="#71778a" stroke-width="4"><path d="M181 22h11m-11 15h11m-11 15h11"/></g>
+      <circle cx="222" cy="37" r="24" fill="url(#metal)" stroke="#9393a4" stroke-width="2"/><circle cx="222" cy="37" r="18" fill="#222536"/>
+    </g>
+    <path d="M775 179C740 36 918 36 883 179" stroke="#171529" stroke-width="21" fill="none"/>
+    <path d="M767 151C758 44 899 44 891 151" stroke="#f2dced" stroke-width="3" fill="none"/>
+    <g stroke="#171729" stroke-width="8" fill="#35384c"><rect x="763" y="151" width="38" height="76" rx="18" transform="rotate(-15 782 189)"/><rect x="857" y="151" width="38" height="76" rx="18" transform="rotate(15 876 189)"/></g>
+    <path d="M779 181L785 200M879 181L873 200" stroke="#e9ad82" stroke-width="4"/>
+    <g font-size="25" font-weight="600"><text x="362" y="108" fill="#cef5ff">USB 数据线</text><text x="684" y="201" fill="#ffe3c1">耳机线</text></g>
+    <g font-size="30" font-weight="650"><text x="150" y="333">iPhone</text><text x="499" y="333">DX5 II</text><text x="823" y="333">HD 660S2</text></g>
+  </g>
+</svg>
